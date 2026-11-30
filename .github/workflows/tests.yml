@@ -13,3 +13,38 @@ jobs:
     with:
       php-versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
       dependencies: '["highest", "lowest"]'
+
+  tests-typo3-12-4:
+    name: Tests (PHP ${{ matrix.php-version }} & TYPO3 12.4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      # Every public 12.4 release is flagged by a security advisory, which Composer 2.9 refuses to resolve
+      COMPOSER_NO_SECURITY_BLOCKING: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        # TYPO3 12.4 supports PHP up to 8.4
+        php-version: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+          coverage: none
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: --with=typo3/cms-core:"^12.4" --with=typo3/cms-frontend:"^12.4"
+
+      - name: Run tests
+        run: composer test

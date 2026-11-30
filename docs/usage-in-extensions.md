@@ -86,7 +86,7 @@ Together the two pilots cover all attribute types — only roll out broadly afte
 
 1. phpcov baseline created before the migration.
 2. All hand-written setUp/tearDown blocks for Terrarium-managed state removed.
-3. Test suite green on the full matrix (PHP × PHPUnit × TYPO3 13/14).
+3. Test suite green on the full matrix (PHP × PHPUnit × TYPO3 12/13/14).
 4. Coverage diff against baseline: no losses.
 5. Repo-local helper traits deleted where replaced by Terrarium (`WithTemporaryVarPath`, `DevelopmentContextTrait`, `CreatesTestImageTrait`, …).
 

@@ -106,7 +106,7 @@ $request = Requests::get('/api/count')
     ->build();
 ```
 
-`withSiteSettings()` builds a *real* `SiteSettings` instance (via `SiteSettings::createFromSettingsTree()`), not a mock: `SiteSettings` is `final readonly` in TYPO3 13.4/14.0 and therefore cannot be mocked with PHPUnit. `get()`/`has()` behave exactly like production, including dot-path lookups for nested settings (`->withSiteSettings(['maintenance' => ['enabled' => true]])` → `get('maintenance.enabled')`). The `Site` object returned as the `'site'` attribute only has `getSettings()` wired up; calling any other `Site` method (`getIdentifier()`, `getRootPageId()`, ...) fails, same "covers the 80% case" scope as [`#[WithBackendUser]`](../attributes/with-backend-user.md).
+`withSiteSettings()` builds a *real* `SiteSettings` instance (via `SiteSettings::createFromSettingsTree()`, or the constructor on TYPO3 12.4, which has no such factory), not a mock: `SiteSettings` is `final` in TYPO3 12.4 to 14.0 and therefore cannot be mocked with PHPUnit. `get()`/`has()` behave exactly like production, including dot-path lookups for nested settings (`->withSiteSettings(['maintenance' => ['enabled' => true]])` → `get('maintenance.enabled')`). The `Site` object returned as the `'site'` attribute only has `getSettings()` wired up; calling any other `Site` method (`getIdentifier()`, `getRootPageId()`, ...) fails, same "covers the 80% case" scope as [`#[WithBackendUser]`](../attributes/with-backend-user.md).
 
 ### Full `Site` construction (URL generation, base path resolution)
 

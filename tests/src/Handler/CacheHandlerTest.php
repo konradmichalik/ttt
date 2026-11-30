@@ -70,19 +70,19 @@ final class CacheHandlerTest extends TestCase
     public function restoresPreviousCacheConfigurationForTheSameIdentifier(): void
     {
         $this->cacheManager->setCacheConfigurations([
-            'runtime' => [
+            'pages' => [
                 'frontend' => VariableFrontend::class,
                 'backend' => NullBackend::class,
             ],
         ]);
 
-        $restore = (new CacheHandler())->apply(new WithCache());
+        $restore = (new CacheHandler())->apply(new WithCache('pages'));
 
-        self::assertInstanceOf(TransientMemoryBackend::class, self::backendOf($this->cacheManager->getCache('runtime')));
+        self::assertInstanceOf(TransientMemoryBackend::class, self::backendOf($this->cacheManager->getCache('pages')));
 
         $restore();
 
-        self::assertInstanceOf(NullBackend::class, self::backendOf($this->cacheManager->getCache('runtime')));
+        self::assertInstanceOf(NullBackend::class, self::backendOf($this->cacheManager->getCache('pages')));
     }
 
     #[Test]
@@ -101,16 +101,16 @@ final class CacheHandlerTest extends TestCase
     public function overridesAnAlreadyInstantiatedCacheForTheSameIdentifier(): void
     {
         $this->cacheManager->setCacheConfigurations([
-            'runtime' => [
+            'pages' => [
                 'frontend' => VariableFrontend::class,
                 'backend' => NullBackend::class,
             ],
         ]);
-        $this->cacheManager->getCache('runtime');
+        $this->cacheManager->getCache('pages');
 
-        $restore = (new CacheHandler())->apply(new WithCache());
+        $restore = (new CacheHandler())->apply(new WithCache('pages'));
 
-        self::assertInstanceOf(TransientMemoryBackend::class, self::backendOf($this->cacheManager->getCache('runtime')));
+        self::assertInstanceOf(TransientMemoryBackend::class, self::backendOf($this->cacheManager->getCache('pages')));
 
         $restore();
     }

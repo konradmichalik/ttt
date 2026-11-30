@@ -80,7 +80,11 @@ abstract class SqliteTestCase extends TestCase
         $GLOBALS['TCA'] = self::tca();
 
         GeneralUtility::makeInstance(ConnectionPool::class)->resetConnections();
-        GeneralUtility::addInstance(DriverMiddlewareService::class, new DriverMiddlewareService(new DependencyOrderingService()));
+
+        // TYPO3 12.4 has no DriverMiddlewareService, its ConnectionPool reads the middlewares from the config
+        if (class_exists(DriverMiddlewareService::class)) {
+            GeneralUtility::addInstance(DriverMiddlewareService::class, new DriverMiddlewareService(new DependencyOrderingService()));
+        }
 
         $connection = $this->connection();
 

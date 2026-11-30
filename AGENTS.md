@@ -10,7 +10,7 @@ It is a standalone Composer library, not a TYPO3 extension.
 
 - PHP: `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0`
 - PHPUnit: `^10.5 || ^11.0 || ^12.0 || ^13.0`
-- TYPO3: `typo3/cms-core` and `typo3/cms-frontend` (`^13.4 || ^14.0`) are `suggest` and `require-dev` only. TYPO3-specific attributes need them.
+- TYPO3: `typo3/cms-core` and `typo3/cms-frontend` (`^12.4 || ^13.4 || ^14.0`) are `suggest` and `require-dev` only. TYPO3-specific attributes need them.
 - License: GPL-3.0-or-later
 
 ## Structure

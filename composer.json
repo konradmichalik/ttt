@@ -34,18 +34,18 @@
 		"phpstan/phpstan": "^2.0",
 		"phpstan/phpstan-phpunit": "^2.0",
 		"rector/rector": "^2.2",
-		"typo3/cms-core": "^13.4 || ^14.0",
-		"typo3/cms-frontend": "^13.4 || ^14.0"
+		"typo3/cms-core": "^12.4 || ^13.4 || ^14.0",
+		"typo3/cms-frontend": "^12.4 || ^13.4 || ^14.0"
 	},
 	"conflict": {
-		"typo3/cms-core": "<13.4 || >=15.0"
+		"typo3/cms-core": "<12.4 || >=15.0"
 	},
 	"suggest": {
 		"ext-gd": "Required for ImageFixtures",
 		"fakerphp/faker": "Required for the record factories (RecordFactory, #[WithRecords]) (^1.24)",
 		"phpstan/extension-installer": "Activates the PHPStan rule that points direct global state changes in tests to ttt attributes (^1.4)",
-		"typo3/cms-core": "Required for TYPO3-specific attributes like InApplicationContext and WithEnvironment (^13.4 || ^14.0)",
-		"typo3/cms-frontend": "Required for WithFrontendUser (^13.4 || ^14.0)"
+		"typo3/cms-core": "Required for TYPO3-specific attributes like InApplicationContext and WithEnvironment (^12.4 || ^13.4 || ^14.0)",
+		"typo3/cms-frontend": "Required for WithFrontendUser (^12.4 || ^13.4 || ^14.0)"
 	},
 	"autoload": {
 		"psr-4": {

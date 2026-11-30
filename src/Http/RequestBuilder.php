@@ -13,11 +13,13 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Http;
 
+use ReflectionClass;
 use TypeError;
 use TYPO3\CMS\Core\Http\{NormalizedParams, ServerRequest, Stream};
 use TYPO3\CMS\Core\Site\Entity\{Site, SiteSettings};
 
 use function json_encode;
+use function method_exists;
 
 /**
  * RequestBuilder.
@@ -124,7 +126,7 @@ final class RequestBuilder
      */
     public function withSiteSettings(array $settings): self
     {
-        $siteSettings = SiteSettings::createFromSettingsTree($settings);
+        $siteSettings = self::createSiteSettings($settings);
 
         $site = new class($siteSettings) extends Site {
             public function __construct(private readonly SiteSettings $siteSettings) {}
@@ -193,5 +195,21 @@ final class RequestBuilder
         }
 
         return $request;
+    }
+
+    /**
+     * TYPO3 13.4+ builds SiteSettings through createFromSettingsTree(), while
+     * 12.4 has no such factory and takes the settings tree in the constructor.
+     *
+     * @param array<string, mixed> $settings
+     */
+    private static function createSiteSettings(array $settings): SiteSettings
+    {
+        // @phpstan-ignore function.alreadyNarrowedType (always true on the installed 13.4+ core)
+        if (method_exists(SiteSettings::class, 'createFromSettingsTree')) {
+            return SiteSettings::createFromSettingsTree($settings);
+        }
+
+        return (new ReflectionClass(SiteSettings::class))->newInstance($settings);
     }
 }

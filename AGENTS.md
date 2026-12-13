@@ -30,7 +30,7 @@ src/
   TttExtension.php  PHPUnit extension entry point
 tests/src/       Mirrors src/, plus Integration/ for end-to-end attribute flows
 tests/stubs/     Stubs, autoloaded via autoload-dev
-docs/            Guides (usage-in-extensions, lifecycle, non-goals)
+docs/            Documentation on the repo-docs chapter catalog, indexed in docs/README.md
 ```
 
 The sandbox mechanism has three layers:
@@ -45,7 +45,7 @@ Adding an attribute:
 2. Add a handler in `src/Handler/` implementing `AttributeHandler`. Keep state in closure variables, never in handler properties.
 3. Register the handler in `TttExtension::bootstrap()`.
 
-Consult `docs/usage.md` before changing attribute semantics. Several documented gotchas are deliberate limitations, not bugs.
+Consult `docs/background.md#gotchas-and-limits` before changing attribute semantics. A change to an attribute, kit or the PHPStan rule updates its page under `docs/reference/` in the same commit. Several documented gotchas are deliberate limitations, not bugs.
 
 ## Development commands
 

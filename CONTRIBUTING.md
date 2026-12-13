@@ -68,7 +68,7 @@ open .build/coverage/html/index.html
 
 ## Submit a pull request
 
-After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing.
+After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing. Update the matching page in [docs/](docs/README.md) in the same pull request when a change affects an attribute, a kit or the PHPStan rule; a new attribute gets its own page under `docs/reference/` and a row in [docs/reference.md](docs/reference.md).
 
 All mentioned code quality tools will run automatically on every pull request for all supported PHP versions. For more details, see the relevant [workflows][1].
 

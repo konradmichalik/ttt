@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithTypo3ConfVars]`
+
 # [`#[WithTypo3ConfVars]`](../../src/Attribute/WithTypo3ConfVars.php)
 
 _Scope: Class & Method level · Repeatable_

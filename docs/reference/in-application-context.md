@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[InApplicationContext]`
+
 # [`#[InApplicationContext]`](../../src/Attribute/InApplicationContext.php)
 
 _Scope: Class & Method level_

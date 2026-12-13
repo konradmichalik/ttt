@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithEnvVar]`
+
 # [`#[WithEnvVar]`](../../src/Attribute/WithEnvVar.php)
 
 _Scope: Class & Method level · Repeatable_

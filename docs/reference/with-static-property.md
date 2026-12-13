@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithStaticProperty]`
+
 # [`#[WithStaticProperty]`](../../src/Attribute/WithStaticProperty.php)
 
 _Scope: Class & Method level · Repeatable_

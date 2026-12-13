@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Assertion kit
+
 # [Assertion kit](../../src/Assertion/JsonAssertions.php)
 
 A trait ([`JsonAssertions`](../../src/Assertion/JsonAssertions.php)) with dot-path based assertions for JSON strings or already decoded arrays. Failure messages name the first missing path segment. Intended for MCP responses, OpenAPI output and other machine-readable artifacts.

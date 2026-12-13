@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[InLocale]`
+
 # [`#[InLocale]`](../../src/Attribute/InLocale.php)
 
 _Scope: Class & Method level · Repeatable_

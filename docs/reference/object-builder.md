@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Object builder
+
 # Object builder
 
 [`ObjectBuilder`](../../src/Reflection/ObjectBuilder.php) constructs an instance without calling its constructor and injects property values via reflection, replacing hand-written `(new ReflectionClass($class))->newInstanceWithoutConstructor()` plus a per-property `ReflectionProperty::setValue()` loop. Works for private, protected and (uninitialized) readonly typed properties alike, including private properties declared in parent classes.

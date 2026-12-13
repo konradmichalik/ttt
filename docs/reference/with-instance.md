@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithInstance]`
+
 # [`#[WithInstance]`](../../src/Attribute/WithInstance.php)
 
 _Scope: Class & Method level · Repeatable_

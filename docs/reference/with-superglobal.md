@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithSuperglobal]`
+
 # [`#[WithSuperglobal]`](../../src/Attribute/WithSuperglobal.php)
 
 _Scope: Class & Method level · Repeatable_

@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[InTimeZone]`
+
 # [`#[InTimeZone]`](../../src/Attribute/InTimeZone.php)
 
 _Scope: Class & Method level_

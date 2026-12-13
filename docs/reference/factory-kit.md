@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Factory kit
+
 # [Factory kit](../../src/Factory/RecordFactory.php)
 
 Record factories for functional tests. They replace CSV fixtures and hand-written `insert()` calls: defaults for every column come from the TCA, so a test only spells out what it cares about, and relations and translations are wired from the TCA instead of magic UIDs.

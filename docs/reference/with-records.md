@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithRecords]`
+
 # [`#[WithRecords]`](../../src/Attribute/WithRecords.php)
 
 _Scope: Class & Method level · Repeatable_

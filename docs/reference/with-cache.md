@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithCache]`
+
 # [`#[WithCache]`](../../src/Attribute/WithCache.php)
 
 _Scope: Class & Method level · Repeatable_

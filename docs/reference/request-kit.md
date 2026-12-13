@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Request kit
+
 # [Request kit](../../src/Http/Requests.php)
 
 A fluent builder for TYPO3 `ServerRequest` objects: [`Requests`](../../src/Http/Requests.php) is the entry point (`get()`/`post()`/`put()`/`patch()`/`delete()`), returning a [`RequestBuilder`](../../src/Http/RequestBuilder.php) that auto-sets `normalizedParams`, and supports JSON bodies, query params and custom attributes (e.g. `site`).

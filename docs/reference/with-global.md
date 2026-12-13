@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithGlobal]`
+
 # [`#[WithGlobal]`](../../src/Attribute/WithGlobal.php)
 
 _Scope: Class & Method level · Repeatable_

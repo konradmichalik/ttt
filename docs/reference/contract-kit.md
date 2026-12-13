@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Contract kit
+
 # [Contract kit](../../src/Contract/ConfigurationValidationContract.php)
 
 [`ConfigurationValidationContract`](../../src/Contract/ConfigurationValidationContract.php) describes a `validateConfiguration()`-style API once: the contract generates the violation cases (missing required key, wrong type, out-of-range value) as separate test cases.

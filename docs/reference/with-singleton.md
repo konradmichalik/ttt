@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithSingleton]`
+
 # [`#[WithSingleton]`](../../src/Attribute/WithSingleton.php)
 
 _Scope: Class & Method level · Repeatable_

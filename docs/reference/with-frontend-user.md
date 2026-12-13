@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithFrontendUser]`
+
 # [`#[WithFrontendUser]`](../../src/Attribute/WithFrontendUser.php)
 
 _Scope: Class & Method level_

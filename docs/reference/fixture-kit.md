@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Fixture kit
+
 # Fixture kit
 
 Disposable test fixtures: [`ImageFixtures`](../../src/Fixture/ImageFixtures.php) creates GD-generated PNGs, [`LogFixtures`](../../src/Fixture/LogFixtures.php) writes line-based log files, [`JsonResponseFixture`](../../src/Fixture/JsonResponseFixture.php) builds a PSR-7 JSON response (requires `typo3/cms-core`).

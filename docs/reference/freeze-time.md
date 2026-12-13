@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[FreezeTime]`
+
 # [`#[FreezeTime]`](../../src/Attribute/FreezeTime.php)
 
 _Scope: Class & Method level_

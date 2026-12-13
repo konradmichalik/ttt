@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › PHPStan rule: direct global state in tests
+
 # PHPStan rule: direct global state in tests
 
 *ttt* ships a PHPStan rule (identifier `ttt.directGlobalState`) that reports direct changes of global state inside PHPUnit test cases and points to the attribute that does the same with guaranteed cleanup.

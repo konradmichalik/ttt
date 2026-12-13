@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithEnvironment]`
+
 # [`#[WithEnvironment]`](../../src/Attribute/WithEnvironment.php)
 
 _Scope: Class & Method level_

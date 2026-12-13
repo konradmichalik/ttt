@@ -12,13 +12,13 @@ Inside classes extending `PHPUnit\Framework\TestCase`:
 
 | Direct change | Use instead |
 |---|---|
-| `$GLOBALS['TYPO3_CONF_VARS'][...] = ...` | [`#[WithTypo3ConfVars]`](attributes/with-typo3-conf-vars.md) |
-| `$GLOBALS['BE_USER'] = ...` | [`#[WithBackendUser]`](attributes/with-backend-user.md) |
-| `$GLOBALS['TCA'][...] = ...` | [`#[WithTca]`](attributes/with-tca.md) |
-| any other `$GLOBALS[...] = ...` | [`#[WithGlobal]`](attributes/with-global.md) |
-| `putenv()` | [`#[WithEnvVar]`](attributes/with-env-var.md) |
-| `GeneralUtility::setSingletonInstance()` | [`#[WithSingleton]`](attributes/with-singleton.md) |
-| `GeneralUtility::addInstance()` | [`#[WithInstance]`](attributes/with-instance.md) |
+| `$GLOBALS['TYPO3_CONF_VARS'][...] = ...` | [`#[WithTypo3ConfVars]`](with-typo3-conf-vars.md) |
+| `$GLOBALS['BE_USER'] = ...` | [`#[WithBackendUser]`](with-backend-user.md) |
+| `$GLOBALS['TCA'][...] = ...` | [`#[WithTca]`](with-tca.md) |
+| any other `$GLOBALS[...] = ...` | [`#[WithGlobal]`](with-global.md) |
+| `putenv()` | [`#[WithEnvVar]`](with-env-var.md) |
+| `GeneralUtility::setSingletonInstance()` | [`#[WithSingleton]`](with-singleton.md) |
+| `GeneralUtility::addInstance()` | [`#[WithInstance]`](with-instance.md) |
 
 The rule works on the syntax tree, so assignments inside heredoc fixtures are not affected.
 
@@ -44,4 +44,4 @@ parameters:
         - identifier: ttt.directGlobalState
 ```
 
-For mid-test changes the imperative [traits](without-extension.md) restore the state as well.
+For mid-test changes the imperative [traits](../usage.md) restore the state as well.

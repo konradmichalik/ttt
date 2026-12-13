@@ -1,3 +1,25 @@
+# Without the extension
+
+For imperative use (or mid-test changes) the same handlers are available as traits:
+
+```php
+use KonradMichalik\Ttt\Traits\ConfVarsSandbox;
+
+final class HandlerTest extends TestCase
+{
+    use ConfVarsSandbox;
+
+    #[Test]
+    public function resolvesConfiguration(): void
+    {
+        $this->setTypo3ConfVars(['EXTCONF' => ['my_ext' => []]]);
+        // ...
+    }
+}
+```
+
+The trait restores its state after every test through a PHPUnit `#[After]` hook, no `tearDown()` is needed.
+
 # Using ttt in your own TYPO3 extensions
 
 Migration and usage guide for adopting `konradmichalik/ttt` (ttt = TYPO3 Testing Terrarium) in the existing extension test suites.
@@ -37,18 +59,18 @@ Register the extension once in the extension's PHPUnit configuration (e.g. `Test
 
 Each attribute and kit has its own "Migrating from hand-written code" section with the concrete before/after recipe:
 
-- [`#[WithTypo3ConfVars]`](attributes/with-typo3-conf-vars.md#migrating-from-hand-written-code): the most common pattern across the portfolio (233 occurrences), incl. the mid-test `ConfVarsSandbox` variant
-- [`#[WithEnvVar]`](attributes/with-env-var.md#migrating-from-hand-written-code): the `EnvVarSandbox` variant for functional test suites
-- [`#[WithEnvironment]`](attributes/with-environment.md#migrating-from-hand-written-code): the block duplicated 12× (letter-avatar, ai-mate, request-profiler, routing)
-- [`#[InApplicationContext]`](attributes/in-application-context.md#migrating-from-hand-written-code): replacing `DevelopmentContextTrait` (request-profiler)
-- [`#[WithSingleton]`](attributes/with-singleton.md#migrating-from-hand-written-code): replacing `setSingletonInstance`/`purgeInstances` (request-profiler and others)
-- [`#[WithBackendUser]`](attributes/with-backend-user.md#migrating-from-hand-written-code): replacing `BE_USER` mocks (environment-indicator, file-sync)
-- [`#[FreezeTime]`](attributes/freeze-time.md#migrating-from-hand-written-code): newly possible, no prior hand-written equivalent
-- [`#[WithGlobal]`](attributes/with-global.md#migrating-from-hand-written-code): arbitrary `$GLOBALS` entries beyond `TYPO3_CONF_VARS`
-- [Request kit](kits/request.md#migrating-from-hand-written-code): replacing hand-built `ServerRequest`s (routing: 54×, request-profiler: 20×), incl. site settings
-- [Assertion kit](kits/assertion.md#migrating-from-hand-written-code): replacing manual `json_decode()`/`assertSame()` (ai-mate MCP, routing OpenAPI, request-profiler artifacts)
-- [Contract kit](kits/contract.md#migrating-from-hand-written-code): replacing hand-written validation test series (environment-indicator: 58 modifier methods)
-- [Fixture kit](kits/fixture.md#migrating-from-hand-written-code): replacing `sys_get_temp_dir()` handling (ai-mate: 17×)
+- [`#[WithTypo3ConfVars]`](reference/with-typo3-conf-vars.md#migrating-from-hand-written-code): the most common pattern across the portfolio (233 occurrences), incl. the mid-test `ConfVarsSandbox` variant
+- [`#[WithEnvVar]`](reference/with-env-var.md#migrating-from-hand-written-code): the `EnvVarSandbox` variant for functional test suites
+- [`#[WithEnvironment]`](reference/with-environment.md#migrating-from-hand-written-code): the block duplicated 12× (letter-avatar, ai-mate, request-profiler, routing)
+- [`#[InApplicationContext]`](reference/in-application-context.md#migrating-from-hand-written-code): replacing `DevelopmentContextTrait` (request-profiler)
+- [`#[WithSingleton]`](reference/with-singleton.md#migrating-from-hand-written-code): replacing `setSingletonInstance`/`purgeInstances` (request-profiler and others)
+- [`#[WithBackendUser]`](reference/with-backend-user.md#migrating-from-hand-written-code): replacing `BE_USER` mocks (environment-indicator, file-sync)
+- [`#[FreezeTime]`](reference/freeze-time.md#migrating-from-hand-written-code): newly possible, no prior hand-written equivalent
+- [`#[WithGlobal]`](reference/with-global.md#migrating-from-hand-written-code): arbitrary `$GLOBALS` entries beyond `TYPO3_CONF_VARS`
+- [Request kit](reference/request-kit.md#migrating-from-hand-written-code): replacing hand-built `ServerRequest`s (routing: 54×, request-profiler: 20×), incl. site settings
+- [Assertion kit](reference/assertion-kit.md#migrating-from-hand-written-code): replacing manual `json_decode()`/`assertSame()` (ai-mate MCP, routing OpenAPI, request-profiler artifacts)
+- [Contract kit](reference/contract-kit.md#migrating-from-hand-written-code): replacing hand-written validation test series (environment-indicator: 58 modifier methods)
+- [Fixture kit](reference/fixture-kit.md#migrating-from-hand-written-code): replacing `sys_get_temp_dir()` handling (ai-mate: 17×)
 
 ## 3. Recommended order per extension
 

@@ -77,7 +77,7 @@ The overlay record gets the language and the parent pointer from the `languageFi
 
 ### Cleanup
 
-Records created with [`#[WithRecords]`](../attributes/with-records.md) are deleted again after the test, including MM rows and translations. Records created by calling `create()` yourself stay in the database, the testing framework resets it anyway. To remove them early, call `$collection->log()->deleteAll()`.
+Records created with [`#[WithRecords]`](with-records.md) are deleted again after the test, including MM rows and translations. Records created by calling `create()` yourself stay in the database, the testing framework resets it anyway. To remove them early, call `$collection->log()->deleteAll()`.
 
 </details>
 

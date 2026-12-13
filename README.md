@@ -49,7 +49,7 @@ final class HandlerTest extends TestCase
 }
 ```
 
-See [`docs/why-not-backupglobals.md`](docs/why-not-backupglobals.md) for how this differs from PHPUnit's built-in `#[BackupGlobals]`.
+See [`docs/why-not-backupglobals.md`](docs/background.md) for how this differs from PHPUnit's built-in `#[BackupGlobals]`.
 
 ## 🔥 Installation
 
@@ -76,21 +76,21 @@ That's it: all *ttt* attributes now work in every test. Attributes can be placed
 
 | Attribute | Purpose |
 |---|---|
-| [`#[WithTypo3ConfVars]`](docs/attributes/with-typo3-conf-vars.md) | Deep-merges configuration into `$GLOBALS['TYPO3_CONF_VARS']`, full restore afterwards |
-| [`#[WithTca]`](docs/attributes/with-tca.md) | Deep-merges configuration into `$GLOBALS['TCA'][$table]`, full restore afterwards |
-| [`#[WithGlobal]`](docs/attributes/with-global.md) | Sets an arbitrary `$GLOBALS` entry, full restore afterwards (incl. previously unset keys) |
-| [`#[WithEnvVar]`](docs/attributes/with-env-var.md) | Sets an environment variable (`putenv()`, `$_ENV`, `$_SERVER`), restores all three channels |
-| [`#[WithEnvironment]`](docs/attributes/with-environment.md) | Bootstraps `Environment::initialize()` in a temporary project directory incl. cleanup |
-| [`#[InApplicationContext]`](docs/attributes/in-application-context.md) | Switches the TYPO3 application context for one test |
-| [`#[WithSingleton]`](docs/attributes/with-singleton.md) | Registers a singleton via `GeneralUtility`, restores the previous singleton map |
-| [`#[WithCache]`](docs/attributes/with-cache.md) | Registers a `CacheManager` cache configuration (defaults to `"runtime"`), restores the previous configuration |
-| [`#[WithBackendUser]`](docs/attributes/with-backend-user.md) | Provides a lightweight `$GLOBALS['BE_USER']` stub and the matching `Context` `backend.user` aspect |
-| [`#[WithFrontendUser]`](docs/attributes/with-frontend-user.md) | Provides a lightweight `$GLOBALS['FE_USER']` stub and the matching `Context` `frontend.user` aspect |
-| [`#[FreezeTime]`](docs/attributes/freeze-time.md) | Pins the Context date aspect and `EXEC_TIME` globals |
-| [`#[InTimeZone]`](docs/attributes/in-time-zone.md) | Sets the default timezone (`date_default_timezone_set()`) |
-| [`#[InLocale]`](docs/attributes/in-locale.md) | Sets the locale (`setlocale()`) for a given category |
-| [`#[WithStaticProperty]`](docs/attributes/with-static-property.md) | Generic escape hatch: overwrites any static property via reflection, full restore afterwards |
-| [`#[WithInstance]`](docs/attributes/with-instance.md) | Queues a fake via `GeneralUtility::addInstance()` for the *next* `makeInstance()` call |
+| [`#[WithTypo3ConfVars]`](docs/reference/with-typo3-conf-vars.md) | Deep-merges configuration into `$GLOBALS['TYPO3_CONF_VARS']`, full restore afterwards |
+| [`#[WithTca]`](docs/reference/with-tca.md) | Deep-merges configuration into `$GLOBALS['TCA'][$table]`, full restore afterwards |
+| [`#[WithGlobal]`](docs/reference/with-global.md) | Sets an arbitrary `$GLOBALS` entry, full restore afterwards (incl. previously unset keys) |
+| [`#[WithEnvVar]`](docs/reference/with-env-var.md) | Sets an environment variable (`putenv()`, `$_ENV`, `$_SERVER`), restores all three channels |
+| [`#[WithEnvironment]`](docs/reference/with-environment.md) | Bootstraps `Environment::initialize()` in a temporary project directory incl. cleanup |
+| [`#[InApplicationContext]`](docs/reference/in-application-context.md) | Switches the TYPO3 application context for one test |
+| [`#[WithSingleton]`](docs/reference/with-singleton.md) | Registers a singleton via `GeneralUtility`, restores the previous singleton map |
+| [`#[WithCache]`](docs/reference/with-cache.md) | Registers a `CacheManager` cache configuration (defaults to `"runtime"`), restores the previous configuration |
+| [`#[WithBackendUser]`](docs/reference/with-backend-user.md) | Provides a lightweight `$GLOBALS['BE_USER']` stub and the matching `Context` `backend.user` aspect |
+| [`#[WithFrontendUser]`](docs/reference/with-frontend-user.md) | Provides a lightweight `$GLOBALS['FE_USER']` stub and the matching `Context` `frontend.user` aspect |
+| [`#[FreezeTime]`](docs/reference/freeze-time.md) | Pins the Context date aspect and `EXEC_TIME` globals |
+| [`#[InTimeZone]`](docs/reference/in-time-zone.md) | Sets the default timezone (`date_default_timezone_set()`) |
+| [`#[InLocale]`](docs/reference/in-locale.md) | Sets the locale (`setlocale()`) for a given category |
+| [`#[WithStaticProperty]`](docs/reference/with-static-property.md) | Generic escape hatch: overwrites any static property via reflection, full restore afterwards |
+| [`#[WithInstance]`](docs/reference/with-instance.md) | Queues a fake via `GeneralUtility::addInstance()` for the *next* `makeInstance()` call |
 
 ### Variants
 
@@ -111,21 +111,21 @@ public function showsMaintenanceButton(WithBackendUser $user, bool $expected): v
 - Class- and method-level attributes apply first, data set attributes afterwards, so they take precedence for the same state.
 - Other values in the data set (like `$expected` above) are ignored by *ttt*. A data set may carry several attributes, as top-level values: attributes nested inside an array are not picked up.
 - `#[DataProvider]` works the same way, for variants that don't fit into attribute arguments.
-- Docblock `@testWith` annotations are not supported, and neither is process isolation (see [`docs/lifecycle.md`](docs/lifecycle.md#process-isolation)). PHPUnit 10.5 ignores the name argument of `#[TestWith]`.
+- Docblock `@testWith` annotations are not supported, and neither is process isolation (see [`docs/lifecycle.md`](docs/background.md#process-isolation)). PHPUnit 10.5 ignores the name argument of `#[TestWith]`.
 
 ### Kits
 
 | Kit | Purpose |
 |---|---|
-| [Request kit](docs/kits/request.md) | Fluent builder for TYPO3 `ServerRequest` objects |
-| [Assertion kit](docs/kits/assertion.md) | JSON path assertions with descriptive failure messages |
-| [Contract kit](docs/kits/contract.md) | Generates violation-case tests from a `validateConfiguration()`-style contract |
-| [Factory kit](docs/kits/factory.md) | TCA-aware record factories for functional tests, plus `#[WithRecords]` |
-| [Fixture kit](docs/kits/fixture.md) | Disposable test fixtures (images, log files, JSON responses) |
+| [Request kit](docs/reference/request-kit.md) | Fluent builder for TYPO3 `ServerRequest` objects |
+| [Assertion kit](docs/reference/assertion-kit.md) | JSON path assertions with descriptive failure messages |
+| [Contract kit](docs/reference/contract-kit.md) | Generates violation-case tests from a `validateConfiguration()`-style contract |
+| [Factory kit](docs/reference/factory-kit.md) | TCA-aware record factories for functional tests, plus `#[WithRecords]` |
+| [Fixture kit](docs/reference/fixture-kit.md) | Disposable test fixtures (images, log files, JSON responses) |
 
-The optional [PHPStan rule](docs/phpstan-rule.md) points direct global state changes in tests to the matching attribute.
+The optional [PHPStan rule](docs/reference/phpstan-rule.md) points direct global state changes in tests to the matching attribute.
 
-See [`docs/lifecycle.md`](docs/lifecycle.md) for how attribute application and restoration are wired into PHPUnit's event lifecycle, [`docs/why-extension.md`](docs/why-extension.md) for why that's an extension instead of `tearDown()`, and [`docs/without-extension.md`](docs/without-extension.md) for the imperative alternative.
+See [`docs/lifecycle.md`](docs/background.md) for how attribute application and restoration are wired into PHPUnit's event lifecycle, [`docs/why-extension.md`](docs/background.md) for why that's an extension instead of `tearDown()`, and [`docs/without-extension.md`](docs/usage.md) for the imperative alternative.
 
 ## 🧩 Extending
 
@@ -143,7 +143,7 @@ Register custom handlers via a comma-separated `handlers` parameter on the boots
 
 Custom handlers run after the built-in ones. A missing class or one that doesn't implement `AttributeHandler` fails fast with an actionable error naming the `handlers` parameter.
 
-See [`docs/non-goals.md`](docs/non-goals.md) for what's deliberately out of scope, and why.
+See [`docs/non-goals.md`](docs/background.md) for what's deliberately out of scope, and why.
 
 ## 🧑‍💻 Contributing
 

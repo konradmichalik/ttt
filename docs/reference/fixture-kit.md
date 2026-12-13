@@ -36,7 +36,7 @@ $response = JsonResponseFixture::create(['error' => 'unavailable'], 503);
 
 ## Migrating from hand-written code
 
-Temp directories for `Environment` purposes are handled by [`#[WithEnvironment]`](../attributes/with-environment.md) (incl. cleanup). For log and image fixtures, replace hand-rolled "create test image"/"write log" helpers with:
+Temp directories for `Environment` purposes are handled by [`#[WithEnvironment]`](with-environment.md) (incl. cleanup). For log and image fixtures, replace hand-rolled "create test image"/"write log" helpers with:
 
 ```php
 use KonradMichalik\Ttt\Fixture\{ImageFixtures, LogFixtures};

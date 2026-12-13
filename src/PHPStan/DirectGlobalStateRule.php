@@ -92,7 +92,7 @@ final class DirectGlobalStateRule implements Rule
         return [
             RuleErrorBuilder::message(sprintf('Test changes global state directly: %s.', $subject))
                 ->identifier(self::IDENTIFIER)
-                ->tip(sprintf('Use #[%s] instead, it restores the state after the test. See docs/phpstan-rule.md of konradmichalik/ttt.', $attribute))
+                ->tip(sprintf('Use #[%s] instead, it restores the state after the test. See docs/reference/phpstan-rule.md of konradmichalik/ttt.', $attribute))
                 ->build(),
         ];
     }

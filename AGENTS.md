@@ -45,7 +45,7 @@ Adding an attribute:
 2. Add a handler in `src/Handler/` implementing `AttributeHandler`. Keep state in closure variables, never in handler properties.
 3. Register the handler in `TttExtension::bootstrap()`.
 
-Consult `docs/usage-in-extensions.md` before changing attribute semantics. Several documented gotchas are deliberate limitations, not bugs.
+Consult `docs/usage.md` before changing attribute semantics. Several documented gotchas are deliberate limitations, not bugs.
 
 ## Development commands
 

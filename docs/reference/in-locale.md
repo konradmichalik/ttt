@@ -2,9 +2,9 @@
 
 # [`#[InLocale]`](../../src/Attribute/InLocale.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Sets the locale (`setlocale()`) for the given category for the duration of the test and restores the previous one afterwards. Port of JUnit Pioneer's `@DefaultLocale`. No `typo3/cms-core` requirement. Repeatable, so independent categories (`LC_TIME`, `LC_MONETARY`, ...) can be set separately.
+
+Scope: Class and Method level; Repeatable.
 
 The locale is process-global state: safe under `paratest` (one process per worker), unsafe under any runner sharing a process across tests running concurrently.
 

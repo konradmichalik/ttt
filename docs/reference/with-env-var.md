@@ -2,9 +2,9 @@
 
 # [`#[WithEnvVar]`](../../src/Attribute/WithEnvVar.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Sets an environment variable (`putenv()`, `$_ENV` and `$_SERVER`) for the duration of a single test and restores the previous state afterwards. Note that `getenv()` calls evaluated at cache-build time (e.g. in `ext_localconf.php`) are **not** affected: this attribute targets per-request evaluations only.
+
+Scope: Class and Method level; Repeatable.
 
 `putenv()`/`$_ENV`/`$_SERVER` are process-global state: safe under `paratest` (one process per worker), unsafe under any runner sharing a process across tests running concurrently.
 

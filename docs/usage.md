@@ -12,7 +12,7 @@ Register the extension once in your `phpunit.xml`:
 </extensions>
 ```
 
-That's it: all *ttt* attributes now work in every test. Attributes can be placed on classes and methods (class level is applied first, including attributes of parent classes, method level merges on top) and are repeatable.
+That's it: all *ttt* attributes now work in every test. Attributes can be placed on classes and methods (class level is applied first, including attributes of parent classes, method level merges on top). Most are repeatable; each reference page states its scope.
 
 ## Run one test under several states
 
@@ -82,11 +82,11 @@ Register the extension once in the extension's PHPUnit configuration (e.g. `Test
 </extensions>
 ```
 
-**Important:** The registration belongs only in the **unit test** configuration. Functional tests keep running unchanged via `typo3/testing-framework` — Terrarium replaces nothing there and disturbs nothing there (the subscribers only react to tests carrying Terrarium attributes).
+**Important:** The registration belongs only in the **unit test** configuration. Functional tests keep running unchanged via `typo3/testing-framework`; Terrarium replaces nothing there and disturbs nothing there (the subscribers only react to tests carrying Terrarium attributes).
 
 ## Migrate hand-written state
 
-Each attribute and kit has its own "Migrating from hand-written code" section with the concrete before/after recipe:
+Most attributes and kits have a "Migrating from hand-written code" section with the concrete before/after recipe:
 
 - [`#[WithTypo3ConfVars]`](reference/with-typo3-conf-vars.md#migrating-from-hand-written-code): the most common pattern across the portfolio (233 occurrences), incl. the mid-test `ConfVarsSandbox` variant
 - [`#[WithEnvVar]`](reference/with-env-var.md#migrating-from-hand-written-code): the `EnvVarSandbox` variant for functional test suites
@@ -114,7 +114,7 @@ Each attribute and kit has its own "Migrating from hand-written code" section wi
 | file-sync | BE_USER stubs | `WithBackendUser` |
 | solr-dashboard-widgets | JSON fixtures | `JsonAssertions` |
 
-Together the two pilots cover all attribute types — only roll out broadly after they pass green (incl. a coverage diff against the phpcov baseline).
+Together the two pilots cover all attribute types. Only roll out broadly after they pass green (incl. a coverage diff against the phpcov baseline).
 
 ## Check an extension migration
 

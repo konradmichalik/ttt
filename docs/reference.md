@@ -28,12 +28,11 @@ Every attribute, every kit and the PHPStan rule, one page each. Attributes go on
 
 | Kit | Purpose |
 | --- | --- |
-| [PHPStan rule](reference/phpstan-rule.md) | Points direct global state changes in tests to the matching attribute |
 | [Request kit](reference/request-kit.md) | Fluent builder for TYPO3 `ServerRequest` objects |
 | [Assertion kit](reference/assertion-kit.md) | Dot-path based JSON assertions |
 | [Contract kit](reference/contract-kit.md) | Generates violation-case tests from a `validateConfiguration()`-style contract |
 | [Factory kit](reference/factory-kit.md) | TCA-aware record factories and `#[WithRecords]` for functional tests |
-| [Fixture kit](reference/fixture-kit.md) | Disposable test fixtures (images, log files) |
+| [Fixture kit](reference/fixture-kit.md) | Disposable test fixtures (images, log files, JSON responses) |
 | [Object builder](reference/object-builder.md) | Constructs an instance without calling its constructor, injecting properties via reflection |
 
 ## PHPStan rule

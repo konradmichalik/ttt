@@ -46,4 +46,4 @@ parameters:
         - identifier: ttt.directGlobalState
 ```
 
-For mid-test changes the imperative [traits](../usage.md) restore the state as well.
+For mid-test changes the imperative [traits](../usage.md#change-state-mid-test) restore the state as well.

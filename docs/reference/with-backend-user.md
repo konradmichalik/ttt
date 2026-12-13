@@ -2,9 +2,9 @@
 
 # [`#[WithBackendUser]`](../../src/Attribute/WithBackendUser.php)
 
-_Scope: Class & Method level_
-
 Provides a lightweight `$GLOBALS['BE_USER']` stub (a `BackendUserAuthentication` subclass with a skipped constructor and a populated user record), registers it as the `Context`'s `backend.user` aspect, and restores both afterwards.
+
+Scope: Class and Method level.
 
 Requires `typo3/cms-core`.
 

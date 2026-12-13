@@ -25,8 +25,7 @@ use KonradMichalik\Ttt\Attribute\TttAttribute;
  *
  * Public API: covered by this package's backward-compatibility promise.
  * Consuming extensions register their own implementations via the
- * TttExtension "handlers" bootstrap parameter (see the README's "Extending"
- * section).
+ * TttExtension "handlers" bootstrap parameter (see docs/extending.md).
  *
  * @author Konrad Michalik <hej@konradmichalik.dev>
  * @license GPL-3.0-or-later

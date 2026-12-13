@@ -2,9 +2,9 @@
 
 # [`#[WithFrontendUser]`](../../src/Attribute/WithFrontendUser.php)
 
-_Scope: Class & Method level_
-
 Counterpart to [`#[WithBackendUser]`](with-backend-user.md): provides a lightweight `$GLOBALS['FE_USER']` stub (a `FrontendUserAuthentication` subclass with a skipped constructor and a populated user record), registers it as the `Context`'s `frontend.user` aspect, and restores both afterwards.
+
+Scope: Class and Method level.
 
 `$GLOBALS['FE_USER']` is carried alongside the aspect as a compatibility fallback: it remains a common touchpoint in TYPO3 code (e.g. via `$GLOBALS['TSFE']->fe_user` or direct global access) even where the modern `Context` aspect is also read.
 

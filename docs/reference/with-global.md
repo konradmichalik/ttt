@@ -2,9 +2,9 @@
 
 # [`#[WithGlobal]`](../../src/Attribute/WithGlobal.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Sets an arbitrary `$GLOBALS` entry before the test body runs (after `setUp()`) and restores the previous value (including a previously unset key) afterwards. For `$GLOBALS['TYPO3_CONF_VARS']` specifically, prefer [`#[WithTypo3ConfVars]`](with-typo3-conf-vars.md), which deep-merges instead of overwriting.
+
+Scope: Class and Method level; Repeatable.
 
 ## Example
 

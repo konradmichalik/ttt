@@ -2,9 +2,9 @@
 
 # [`#[FreezeTime]`](../../src/Attribute/FreezeTime.php)
 
-_Scope: Class & Method level_
-
 Pins TYPO3's date aspect (`Context` `"date"`) and the legacy execution time globals (`EXEC_TIME`, `SIM_EXEC_TIME`, `ACCESS_TIME`, `SIM_ACCESS_TIME`) to a fixed point in time for deterministic tests. Accepts any string understood by `DateTimeImmutable::__construct()`.
+
+Scope: Class and Method level.
 
 Scope is deliberately narrow: it does **not** affect `new DateTimeImmutable()`, `time()` or `date()` calls in the code under test, since those read the system clock directly rather than TYPO3's time abstractions.
 
@@ -37,9 +37,8 @@ final class ExpiryCalculatorTest extends TestCase
 ### Relative date strings
 
 ```php
-#[FreezeTime('2026-01-01T00:00:00Z')]
 #[FreezeTime('+1 day')]
-public function combinesWithRelativeDateStrings(): void {}
+public function acceptsRelativeDateStrings(): void {}
 ```
 
 </details>

@@ -2,9 +2,9 @@
 
 # [`#[WithSingleton]`](../../src/Attribute/WithSingleton.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Registers a singleton instance via `GeneralUtility::setSingletonInstance()` for the duration of one test and restores the previous singleton map afterwards. The instance may be given as an object (PHP 8.1+ allows `new` in attribute arguments) or as a class-string that will be instantiated without constructor arguments.
+
+Scope: Class and Method level; Repeatable.
 
 Requires `typo3/cms-core`.
 

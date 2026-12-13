@@ -2,9 +2,9 @@
 
 # [`#[WithRecords]`](../../src/Attribute/WithRecords.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Creates records through a [record factory](factory-kit.md) before the test body runs and deletes every row it inserted afterwards: records, MM rows and translations, regardless of the test outcome.
+
+Scope: Class and Method level; Repeatable.
 
 Requires `typo3/cms-core` and `fakerphp/faker`, and a database: use it in functional tests. The attribute is applied after `setUp()`, when the database of a `FunctionalTestCase` is initialized.
 

@@ -2,9 +2,9 @@
 
 # [`#[WithInstance]`](../../src/Attribute/WithInstance.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Queues a fake for `GeneralUtility::makeInstance($className)` via `GeneralUtility::addInstance()`: the FIFO queue for non-singleton fakes, as opposed to [`#[WithSingleton]`](with-singleton.md)'s `setSingletonInstance()`. The queued instance is consumed by the first matching `makeInstance()` call, exactly per normal `addInstance()` semantics.
+
+Scope: Class and Method level; Repeatable.
 
 Restore-only scope: any instance still queued at test end (never consumed) is purged so it cannot leak into the next test. This does **not** assert that the instance was actually consumed; that would require a post-condition hook, which this attribute does not provide.
 

@@ -15,7 +15,7 @@ It is a standalone Composer library, not a TYPO3 extension.
 
 ## Structure
 
-```
+```text
 src/
   Attribute/     Readonly DTOs implementing TttAttribute
   Handler/       AttributeHandler implementations, one per attribute
@@ -34,16 +34,18 @@ docs/            Documentation on the repo-docs chapter catalog, indexed in docs
 ```
 
 The sandbox mechanism has three layers:
+
 1. Attributes are plain data carriers with no logic.
-2. Handlers are stateless. `apply()` snapshots state, mutates it and returns a closure that restores the snapshot.
-3. `SandboxRegistry` collects class-level then method-level attributes, runs the matching handlers and restores in reverse order. It continues if a restorer throws and rethrows only the first failure.
+1. Handlers are stateless. `apply()` snapshots state, mutates it and returns a closure that restores the snapshot.
+1. `SandboxRegistry` collects class-level then method-level attributes, runs the matching handlers and restores in reverse order. It continues if a restorer throws and rethrows only the first failure.
 
 `TttExtension::bootstrap()` builds the registry and registers `ApplySandboxSubscriber` (on `Test\Prepared`, after `setUp()`) and `RestoreSandboxSubscriber` (on `Test\Finished`). `phpunit.xml` registers `TttExtension` so the project's own tests use its attributes.
 
 Adding an attribute:
+
 1. Add a readonly DTO in `src/Attribute/` implementing `TttAttribute`.
-2. Add a handler in `src/Handler/` implementing `AttributeHandler`. Keep state in closure variables, never in handler properties.
-3. Register the handler in `TttExtension::bootstrap()`.
+1. Add a handler in `src/Handler/` implementing `AttributeHandler`. Keep state in closure variables, never in handler properties.
+1. Register the handler in `TttExtension::bootstrap()`.
 
 Consult `docs/background.md#gotchas-and-limits` before changing attribute semantics. A change to an attribute, kit or the PHPStan rule updates its page under `docs/reference/` in the same commit. Several documented gotchas are deliberate limitations, not bugs.
 

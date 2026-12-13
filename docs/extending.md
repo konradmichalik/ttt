@@ -10,7 +10,7 @@ Custom attributes are two small classes: a DTO implementing `TttAttribute` and a
 use KonradMichalik\Ttt\Attribute\TttAttribute;
 use KonradMichalik\Ttt\Handler\AttributeHandler;
 
-#[\Attribute(\Attribute::TARGET_CLASS | \Attribute::TARGET_METHOD)]
+#[\Attribute(\Attribute::TARGET_CLASS | \Attribute::TARGET_METHOD | \Attribute::IS_REPEATABLE)]
 final readonly class WithIniSetting implements TttAttribute
 {
     public function __construct(public string $name, public string $value) {}
@@ -26,11 +26,13 @@ final class IniSettingHandler implements AttributeHandler
     public function apply(TttAttribute $attribute): \Closure
     {
         assert($attribute instanceof WithIniSetting);
-        $previous = ini_get($attribute->name);
-        ini_set($attribute->name, $attribute->value);
+        $previous = ini_set($attribute->name, $attribute->value);
+        if (false === $previous) {
+            throw new \RuntimeException(sprintf('WithIniSetting: cannot set "%s".', $attribute->name), 1765600001);
+        }
 
         return static function () use ($attribute, $previous): void {
-            ini_set($attribute->name, (string) $previous);
+            ini_set($attribute->name, $previous);
         };
     }
 }
@@ -48,6 +50,6 @@ Register custom handlers via a comma-separated `handlers` parameter on the boots
 </extensions>
 ```
 
-Custom handlers run after the built-in ones. A missing class or one that doesn't implement `AttributeHandler` fails fast with an actionable error naming the `handlers` parameter.
+Custom handlers run after the built-in ones and are created with `new`, so they need a constructor without arguments. A missing class or one that doesn't implement `AttributeHandler` fails fast with an actionable error naming the `handlers` parameter.
 
 See [Non-goals](background.md#non-goals) for what's deliberately out of scope, and why.

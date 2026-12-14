@@ -44,7 +44,7 @@ The sandbox mechanism has three layers:
 Adding an attribute:
 
 1. Add a readonly DTO in `src/Attribute/` implementing `TttAttribute`.
-1. Add a handler in `src/Handler/` implementing `AttributeHandler`. Keep state in closure variables, never in handler properties.
+1. Add a handler in `src/Handler/` implementing `AttributeHandler`. Keep state in closure variables, never in handler properties. Reuse the internal helpers instead of writing the snapshot by hand: `GlobalState::snapshot()` for a `$GLOBALS` entry, `ContextAspectSandbox` and `SingletonCleanup` for the `Context`, `EnvironmentSnapshot` for TYPO3's `Environment`.
 1. Register the handler in `TttExtension::bootstrap()`.
 
 Consult `docs/background.md#gotchas-and-limits` before changing attribute semantics. A change to an attribute, kit or the PHPStan rule updates its page under `docs/reference/` in the same commit. Several documented gotchas are deliberate limitations, not bugs.

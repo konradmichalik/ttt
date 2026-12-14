@@ -14,10 +14,9 @@ declare(strict_types=1);
 namespace KonradMichalik\Ttt\Handler;
 
 use Closure;
-use Error;
 use KonradMichalik\Ttt\Attribute\{InApplicationContext, TttAttribute};
 use RuntimeException;
-use TYPO3\CMS\Core\Core\{ApplicationContext, Environment};
+use TYPO3\CMS\Core\Core\{Environment};
 
 use function assert;
 
@@ -47,29 +46,11 @@ final class ApplicationContextHandler implements AttributeHandler
             'use a separate FunctionalTestCase class bootstrapped with the desired context instead',
         );
 
-        try {
-            $previousContext = (string) Environment::getContext();
-        } catch (Error) {
-            throw new RuntimeException('InApplicationContext requires an initialized TYPO3 Environment. Combine it with #[WithEnvironment].', 1752561601);
-        }
+        $snapshot = EnvironmentSnapshot::capture()
+            ?? throw new RuntimeException('InApplicationContext requires an initialized TYPO3 Environment. Combine it with #[WithEnvironment].', 1752561601);
 
-        self::reinitializeWithContext($attribute->context);
+        $snapshot->initialize($attribute->context);
 
-        return static fn () => self::reinitializeWithContext($previousContext);
-    }
-
-    private static function reinitializeWithContext(string $context): void
-    {
-        Environment::initialize(
-            new ApplicationContext($context),
-            Environment::isCli(),
-            Environment::isComposerMode(),
-            Environment::getProjectPath(),
-            Environment::getPublicPath(),
-            Environment::getVarPath(),
-            Environment::getConfigPath(),
-            Environment::getCurrentScript(),
-            Environment::isWindows() ? 'WINDOWS' : 'UNIX',
-        );
+        return static fn () => $snapshot->initialize();
     }
 }

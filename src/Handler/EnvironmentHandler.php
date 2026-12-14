@@ -14,16 +14,15 @@ declare(strict_types=1);
 namespace KonradMichalik\Ttt\Handler;
 
 use Closure;
-use Error;
 use KonradMichalik\Ttt\Attribute\{TttAttribute, WithEnvironment};
 use KonradMichalik\Ttt\Fixture\TempDirectory;
+use KonradMichalik\Ttt\Runtime\RunningTestCase;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use RuntimeException;
 use TYPO3\CMS\Core\Core\{ApplicationContext, Environment};
 
 use function assert;
-use function debug_backtrace;
 use function dirname;
 use function is_dir;
 use function is_file;
@@ -57,7 +56,7 @@ final class EnvironmentHandler implements AttributeHandler
             'let typo3/testing-framework manage the Environment; there is no attribute equivalent for functional tests',
         );
 
-        $snapshot = self::snapshot();
+        $snapshot = EnvironmentSnapshot::capture();
 
         $temporaryDirectory = null;
         $projectPath = $attribute->projectPath;
@@ -104,54 +103,9 @@ final class EnvironmentHandler implements AttributeHandler
             try {
                 $temporaryDirectory?->remove();
             } finally {
-                self::restore($snapshot);
+                $snapshot?->initialize();
             }
         };
-    }
-
-    /**
-     * @return array{context: string, cli: bool, composerMode: bool, projectPath: string, publicPath: string, varPath: string, configPath: string, currentScript: string, os: string}|null
-     */
-    private static function snapshot(): ?array
-    {
-        try {
-            return [
-                'context' => (string) Environment::getContext(),
-                'cli' => Environment::isCli(),
-                'composerMode' => Environment::isComposerMode(),
-                'projectPath' => Environment::getProjectPath(),
-                'publicPath' => Environment::getPublicPath(),
-                'varPath' => Environment::getVarPath(),
-                'configPath' => Environment::getConfigPath(),
-                'currentScript' => Environment::getCurrentScript(),
-                'os' => Environment::isWindows() ? 'WINDOWS' : 'UNIX',
-            ];
-        } catch (Error) {
-            // Environment was never initialized in this process.
-            return null;
-        }
-    }
-
-    /**
-     * @param array{context: string, cli: bool, composerMode: bool, projectPath: string, publicPath: string, varPath: string, configPath: string, currentScript: string, os: string}|null $snapshot
-     */
-    private static function restore(?array $snapshot): void
-    {
-        if (null === $snapshot) {
-            return;
-        }
-
-        Environment::initialize(
-            new ApplicationContext($snapshot['context']),
-            $snapshot['cli'],
-            $snapshot['composerMode'],
-            $snapshot['projectPath'],
-            $snapshot['publicPath'],
-            $snapshot['varPath'],
-            $snapshot['configPath'],
-            $snapshot['currentScript'],
-            $snapshot['os'],
-        );
     }
 
     /**
@@ -161,16 +115,11 @@ final class EnvironmentHandler implements AttributeHandler
      */
     private static function resolveConsumingPackageRoot(): string
     {
-        foreach (debug_backtrace(\DEBUG_BACKTRACE_PROVIDE_OBJECT | \DEBUG_BACKTRACE_IGNORE_ARGS) as $frame) {
-            $object = $frame['object'] ?? null;
+        $testCase = RunningTestCase::find();
+        $file = null === $testCase ? false : (new ReflectionClass($testCase::class))->getFileName();
 
-            if ($object instanceof TestCase) {
-                $file = (new ReflectionClass($object::class))->getFileName();
-
-                if (false !== $file) {
-                    return self::findPackageRoot($file);
-                }
-            }
+        if (false !== $file) {
+            return self::findPackageRoot($file);
         }
 
         // Defensive: apply() only reaches the 'self' branch while ttt's own

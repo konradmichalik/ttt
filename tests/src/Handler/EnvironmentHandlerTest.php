@@ -107,6 +107,30 @@ final class EnvironmentHandlerTest extends TestCase
     }
 
     #[Test]
+    public function cleanupDoesNotFollowSymlinkedProjectRoot(): void
+    {
+        $outside = sys_get_temp_dir().'/ttt-outside-'.bin2hex(random_bytes(8));
+        mkdir($outside, 0o700, true);
+        file_put_contents($outside.'/sentinel.txt', 'must survive');
+
+        $restore = (new EnvironmentHandler())->apply(new WithEnvironment(context: 'Testing'));
+        $root = Environment::getProjectPath();
+        foreach (['/public', '/var', '/config'] as $directory) {
+            rmdir($root.$directory);
+        }
+        rmdir($root);
+        symlink($outside, $root);
+
+        $restore();
+
+        self::assertFileExists($outside.'/sentinel.txt');
+        self::assertFalse(is_link($root));
+
+        unlink($outside.'/sentinel.txt');
+        rmdir($outside);
+    }
+
+    #[Test]
     public function resolvesProjectPathToConsumingPackageRootWhenSelfSentinelIsUsed(): void
     {
         $restore = (new EnvironmentHandler())->apply(new WithEnvironment(temporaryProjectPath: false, projectPath: 'self'));

@@ -115,9 +115,11 @@ final class DirectGlobalStateRule implements Rule
     private function assignment(Assign $node): ?array
     {
         $first = null;
+        $second = null;
         $current = $node->var;
 
         while ($current instanceof ArrayDimFetch) {
+            $second = $first;
             $first = $current;
             $current = $current->var;
         }
@@ -130,6 +132,10 @@ final class DirectGlobalStateRule implements Rule
 
         if (null === $key) {
             return ['$GLOBALS[...] assignment', 'WithGlobal'];
+        }
+
+        if ('TYPO3_CONF_VARS' === $key && $second?->dim instanceof Node\Scalar\String_ && 'EXTENSIONS' === $second->dim->value) {
+            return ['$GLOBALS[\'TYPO3_CONF_VARS\'][\'EXTENSIONS\'] assignment', 'WithExtensionConfiguration'];
         }
 
         return [sprintf('$GLOBALS[\'%s\'] assignment', $key), self::GLOBALS_ATTRIBUTES[$key] ?? 'WithGlobal'];

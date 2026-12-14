@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt;
 
-use KonradMichalik\Ttt\Handler\{ApplicationContextHandler, AttributeHandler, BackendUserHandler, CacheHandler, ConfVarsHandler, EnvVarHandler, EnvironmentHandler, FreezeTimeHandler, FrontendUserHandler, GlobalHandler, InLocaleHandler, InTimeZoneHandler, InstanceHandler, RecordsHandler, SingletonHandler, StaticPropertyHandler, SuperglobalHandler, TcaHandler};
+use KonradMichalik\Ttt\Handler\{ApplicationContextHandler, AttributeHandler, BackendUserHandler, CacheHandler, ConfVarsHandler, EnvVarHandler, EnvironmentHandler, ExtensionConfigurationHandler, FreezeTimeHandler, FrontendUserHandler, GlobalHandler, InLocaleHandler, InTimeZoneHandler, InstanceHandler, RecordsHandler, SingletonHandler, StaticPropertyHandler, SuperglobalHandler, TcaHandler};
 use KonradMichalik\Ttt\Registry\SandboxRegistry;
 use KonradMichalik\Ttt\Subscriber\{ApplySandboxSubscriber, RestoreSandboxSubscriber};
 use PHPUnit\Runner\Extension\{Extension, Facade, ParameterCollection};
@@ -60,6 +60,7 @@ final class TttExtension implements Extension
     {
         $registry = new SandboxRegistry([
             new ConfVarsHandler(),
+            new ExtensionConfigurationHandler(),
             new EnvVarHandler(),
             new EnvironmentHandler(),
             new ApplicationContextHandler(),

@@ -14,6 +14,7 @@ Inside classes extending `PHPUnit\Framework\TestCase`:
 
 | Direct change | Use instead |
 |---|---|
+| `$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][...] = ...` | [`#[WithExtensionConfiguration]`](with-extension-configuration.md) |
 | `$GLOBALS['TYPO3_CONF_VARS'][...] = ...` | [`#[WithTypo3ConfVars]`](with-typo3-conf-vars.md) |
 | `$GLOBALS['BE_USER'] = ...` | [`#[WithBackendUser]`](with-backend-user.md) |
 | `$GLOBALS['TCA'][...] = ...` | [`#[WithTca]`](with-tca.md) |

@@ -14,6 +14,7 @@ Every attribute, every kit and the PHPStan rule, one page each. Attributes go on
 | [`#[WithCache]`](reference/with-cache.md) | Registers a `CacheManager` cache configuration (defaults to `"runtime"`) and restores the previous configuration |
 | [`#[WithEnvVar]`](reference/with-env-var.md) | Sets an environment variable across `putenv()`, `$_ENV` and `$_SERVER` |
 | [`#[WithEnvironment]`](reference/with-environment.md) | Bootstraps TYPO3's `Environment` for a single test |
+| [`#[WithExtensionConfiguration]`](reference/with-extension-configuration.md) | Deep-merges settings into `$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][$extension]` |
 | [`#[WithFrontendUser]`](reference/with-frontend-user.md) | Provides a lightweight `$GLOBALS['FE_USER']` stub |
 | [`#[WithGlobal]`](reference/with-global.md) | Sets an arbitrary `$GLOBALS` entry |
 | [`#[WithInstance]`](reference/with-instance.md) | Queues a fake for the next `GeneralUtility::makeInstance()` call |

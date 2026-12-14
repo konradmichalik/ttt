@@ -30,6 +30,11 @@ final class DirectGlobalStateTest extends TestCase
         $GLOBALS['TYPO3_CONF_VARS']['SYS']['sitename'] = 'direct';
     }
 
+    public function extensionConfiguration(): void
+    {
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['my_ext']['flag'] = '1';
+    }
+
     public function backendUser(): void
     {
         $GLOBALS['BE_USER'] = new stdClass();

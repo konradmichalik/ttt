@@ -13,8 +13,9 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Http;
 
+use Error;
 use ReflectionClass;
-use TypeError;
+use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Http\{NormalizedParams, ServerRequest, Stream};
 use TYPO3\CMS\Core\Site\Entity\{Site, SiteSettings};
 
@@ -24,9 +25,10 @@ use function method_exists;
 /**
  * RequestBuilder.
  *
- * Immutable-ish fluent builder producing a TYPO3 ServerRequest including a
- * derived "normalizedParams" attribute. All with*() methods return $this for
- * chaining; build() may be called multiple times.
+ * Mutable fluent builder producing a TYPO3 ServerRequest including a derived
+ * "normalizedParams" attribute. All with*() methods change the builder and
+ * return $this for chaining; build() may be called multiple times. A builder
+ * shared between tests carries its state along: create a fresh one per test.
  *
  * @author Konrad Michalik <hej@konradmichalik.dev>
  * @license GPL-3.0-or-later
@@ -183,18 +185,30 @@ final class RequestBuilder
             $request = $request->withAttribute($name, $value);
         }
 
-        if ($this->withNormalizedParams && !isset($this->attributes['normalizedParams'])) {
-            try {
-                $request = $request->withAttribute(
-                    'normalizedParams',
-                    NormalizedParams::createFromRequest($request, $GLOBALS['TYPO3_CONF_VARS']['SYS'] ?? []),
-                );
-            } catch (TypeError) {
-                // TYPO3\CMS\Core\Core\Environment was never initialized; normalizedParams cannot be derived.
-            }
+        if ($this->withNormalizedParams && !isset($this->attributes['normalizedParams']) && self::isEnvironmentInitialized()) {
+            $request = $request->withAttribute(
+                'normalizedParams',
+                NormalizedParams::createFromRequest($request, $GLOBALS['TYPO3_CONF_VARS']['SYS'] ?? []),
+            );
         }
 
         return $request;
+    }
+
+    /**
+     * Environment has no "is initialized" check: before initialize() its
+     * getters fail on the unset values. Only this single call is guarded, so
+     * real errors while deriving normalizedParams still surface.
+     */
+    private static function isEnvironmentInitialized(): bool
+    {
+        try {
+            Environment::getContext();
+        } catch (Error) {
+            return false;
+        }
+
+        return true;
     }
 
     /**

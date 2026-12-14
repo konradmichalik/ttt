@@ -4,6 +4,8 @@
 
 A fluent builder for TYPO3 `ServerRequest` objects: [`Requests`](../../src/Http/Requests.php) is the entry point (`get()`/`post()`/`put()`/`patch()`/`delete()`), returning a [`RequestBuilder`](../../src/Http/RequestBuilder.php) that auto-sets `normalizedParams`, and supports JSON bodies, query params and custom attributes (e.g. `site`).
 
+The builder is **mutable**: every `with*()` method changes it and returns `$this`. A builder kept in a property or a shared test helper carries its state from one test into the next, so create a fresh one per test. `build()` may be called several times.
+
 ## Example
 
 ```php
@@ -130,4 +132,4 @@ $request = Requests::get('/')
 
 Unlike `withSiteSettings()`, `withSite()` constructs a real `Site` (TYPO3's `Site` class needs no mocking; it's a plain constructible entity), so every method works: `getIdentifier()`, `getRootPageId()`, `getBase()`, `getLanguages()`, and more, driven entirely by the `$configuration` array (`base`, `languages`, `baseVariants`, ...).
 
-`Requests`/`RequestBuilder` without an initialized `Environment`: `normalizedParams` is derived via `NormalizedParams::createFromRequest()`, which requires TYPO3's `Environment` to be initialized (e.g. via [`#[WithEnvironment]`](with-environment.md)). If it is not, the attribute is silently omitted rather than throwing, equivalent to calling `->withoutNormalizedParams()` explicitly.
+`Requests`/`RequestBuilder` without an initialized `Environment`: `normalizedParams` is derived via `NormalizedParams::createFromRequest()`, which requires TYPO3's `Environment` to be initialized (e.g. via [`#[WithEnvironment]`](with-environment.md)). If it is not, the attribute is silently omitted rather than throwing, equivalent to calling `->withoutNormalizedParams()` explicitly. Once the `Environment` is initialized, errors while deriving `normalizedParams` (for example a malformed `$GLOBALS['TYPO3_CONF_VARS']['SYS']`) are no longer swallowed.

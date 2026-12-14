@@ -47,13 +47,21 @@ final class CreationLog
 
     public function deleteAll(): void
     {
-        foreach (array_reverse($this->mmRows) as [$table, $row]) {
-            RecordPersister::delete($table, $row);
+        $first = $this->mmRows[0][0] ?? $this->records[0][0] ?? null;
+
+        if (null === $first) {
+            return;
         }
 
-        foreach (array_reverse($this->records) as [$table, $uid]) {
-            RecordPersister::delete($table, ['uid' => $uid]);
-        }
+        RecordPersister::transactional($first, function (): void {
+            foreach (array_reverse($this->mmRows) as [$table, $row]) {
+                RecordPersister::delete($table, $row);
+            }
+
+            foreach (array_reverse($this->records) as [$table, $uid]) {
+                RecordPersister::delete($table, ['uid' => $uid]);
+            }
+        });
 
         $this->records = [];
         $this->mmRows = [];

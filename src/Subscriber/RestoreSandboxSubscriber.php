@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Subscriber;
 
+use KonradMichalik\Ttt\Fixture\TempDirectory;
 use KonradMichalik\Ttt\Registry\SandboxRegistry;
 use PHPUnit\Event\Test\{Finished, FinishedSubscriber};
 
@@ -22,7 +23,8 @@ use PHPUnit\Event\Test\{Finished, FinishedSubscriber};
  * Restores the sandboxed state after each test. PHPUnit emits Test\Finished
  * for every test regardless of its outcome (passed, failed, errored), which
  * is exactly the guarantee hand-written tearDown() methods cannot give when
- * they are skipped by earlier failures.
+ * they are skipped by earlier failures. Directories created through
+ * TempDirectory are removed here as well.
  *
  * @author Konrad Michalik <hej@konradmichalik.dev>
  * @license GPL-3.0-or-later
@@ -35,6 +37,10 @@ final readonly class RestoreSandboxSubscriber implements FinishedSubscriber
 
     public function notify(Finished $event): void
     {
-        $this->registry->restoreAll();
+        try {
+            $this->registry->restoreAll();
+        } finally {
+            TempDirectory::removeAll();
+        }
     }
 }

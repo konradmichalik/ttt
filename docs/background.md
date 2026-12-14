@@ -77,13 +77,14 @@ Terrarium deliberately does not attempt the following. Written down once so the 
 - **`#[WithTypo3ConfVars]` on `FunctionalTestCase`:** the attribute applies via PHPUnit's `Test\Prepared` event, which fires *after* `setUp()` (and any `#[Before]`/`#[PreCondition]` hooks) and immediately before the test method body. This means it now survives `FunctionalTestCase::setUp()` reloading `$GLOBALS['TYPO3_CONF_VARS']` from the bootstrapped configuration; the attribute's merge is applied on top, after that reload. Attributes that are structurally incompatible with `FunctionalTestCase` (`#[WithEnvironment]`, `#[InApplicationContext]`) still fail loudly instead. If you need state visible *inside* `setUp()` itself, use the imperative `ConfVarsSandbox` trait instead.
 - **Attribute instances:** `new` in attribute arguments (for `WithSingleton`) requires PHP ≥ 8.1, which is given everywhere in the portfolio.
 - **Mid-test changes:** attributes take effect after `setUp()` (and before the test body), not during it. If you need to change state *during* the test (including from within `setUp()` itself), use the traits (`ConfVarsSandbox`, `ApplicationContextSwitcher`) instead of the attributes.
+- **`TempDirectory` lifetime:** directories are removed after the next test that finishes (`Test\Finished`), so they must be created inside a test or `setUp()`. In tests running in a separate process the parent never sees them: call `remove()` there.
 - **`Requests`/`RequestBuilder` without an initialized Environment:** `normalizedParams` is derived via `NormalizedParams::createFromRequest()`, which requires TYPO3's `Environment` to be initialized (e.g. via `#[WithEnvironment]`). If it is not, the attribute is silently omitted rather than throwing, equivalent to calling `->withoutNormalizedParams()` explicitly.
 
 ## Security and performance
 
 **Security hardening in the package (v0.1.x):**
 
-- The cleanup of temporary project directories follows **no symlinks**: links are removed instead of recursing into their target. A test that (even accidentally) creates a symlink into the repo therefore cannot cause data loss outside the sandbox.
+- The cleanup of temporary directories (`#[WithEnvironment]` project roots and [`TempDirectory`](reference/fixture-kit.md)) follows **no symlinks**: links are removed instead of recursing into their target. A test that (even accidentally) creates a symlink into the repo therefore cannot cause data loss outside the sandbox.
 - Temporary paths use `random_bytes` instead of predictable `uniqid`; if the computed path unexpectedly already exists (pre-creation/symlink race in shared `/tmp` environments), the handler aborts with an exception instead of adopting the foreign path.
 - Directories are created with `0700` instead of `0777`; a failed `mkdir` throws instead of silently continuing.
 - `#[WithEnvVar]` validates the variable name (`[A-Za-z_][A-Za-z0-9_]*`), so there is no `=`-injection vector via `putenv()`.

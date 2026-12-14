@@ -16,20 +16,22 @@ namespace KonradMichalik\Ttt\Fixture;
 use InvalidArgumentException;
 use RuntimeException;
 
-use function bin2hex;
 use function imagecolorallocate;
 use function imagecreatetruecolor;
 use function imagefill;
 use function imagepng;
-use function random_bytes;
 use function sprintf;
-use function sys_get_temp_dir;
 
 /**
  * ImageFixtures.
  *
  * Creates disposable PNG test images via GD - shared replacement for
  * per-repository "create test image" traits. Requires ext-gd.
+ *
+ * Without an explicit path the file is named image.png and lives in its own
+ * TempDirectory, which TttExtension removes after the test (without the
+ * extension, call TempDirectory::removeAll()). The lifetime rules of
+ * TempDirectory apply. A file at an explicit path is left to the caller.
  *
  * @author Konrad Michalik <hej@konradmichalik.dev>
  * @license GPL-3.0-or-later
@@ -58,7 +60,7 @@ final class ImageFixtures
             throw new InvalidArgumentException(sprintf('RGB components must be within 0-255, got [%d, %d, %d].', $red, $green, $blue), 1752561611);
         }
 
-        $path ??= sys_get_temp_dir().'/ttt-'.bin2hex(random_bytes(16)).'.png';
+        $path ??= TempDirectory::create('ttt-image')->path().'/image.png';
 
         $image = imagecreatetruecolor($width, $height);
 

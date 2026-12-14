@@ -13,13 +13,14 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Tests\Http;
 
-use KonradMichalik\Ttt\Attribute\WithEnvironment;
+use KonradMichalik\Ttt\Attribute\{WithEnvironment, WithGlobal};
 use KonradMichalik\Ttt\Http\{RequestBuilder, Requests};
 use PHPUnit\Framework\Attributes\{CoversClass, DataProvider, RunInSeparateProcess, Test};
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ServerRequestInterface;
 use ReflectionClass;
 use Throwable;
+use TypeError;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Site\Entity\Site;
 
@@ -114,6 +115,16 @@ final class RequestBuilderTest extends TestCase
         $request = Requests::get('https://example.com/api/count')->build();
 
         self::assertNull($request->getAttribute('normalizedParams'));
+    }
+
+    #[Test]
+    #[WithEnvironment]
+    #[WithGlobal('TYPO3_CONF_VARS', ['SYS' => 'not-an-array'])]
+    public function doesNotHideTypeErrorsFromMalformedSystemConfiguration(): void
+    {
+        $this->expectException(TypeError::class);
+
+        Requests::get('https://example.com/api/count')->build();
     }
 
     #[Test]

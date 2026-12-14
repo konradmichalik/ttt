@@ -78,6 +78,7 @@ Terrarium deliberately does not attempt the following. Written down once so the 
 - **Attribute instances:** `new` in attribute arguments (for `WithSingleton`) requires PHP ≥ 8.1, which is given everywhere in the portfolio.
 - **Mid-test changes:** attributes take effect after `setUp()` (and before the test body), not during it. If you need to change state *during* the test (including from within `setUp()` itself), use the traits (`ConfVarsSandbox`, `ApplicationContextSwitcher`) instead of the attributes.
 - **`TempDirectory` lifetime:** directories are removed after the next test that finishes (`Test\Finished`), so they must be created inside a test or `setUp()`. In tests running in a separate process the parent never sees them: call `remove()` there.
+- **`Requests`/`RequestBuilder` and `normalizedParams`:** once the `Environment` is initialized, errors while deriving `normalizedParams` (for example a malformed `$GLOBALS['TYPO3_CONF_VARS']['SYS']`) are no longer swallowed.
 - **`Requests`/`RequestBuilder` without an initialized Environment:** `normalizedParams` is derived via `NormalizedParams::createFromRequest()`, which requires TYPO3's `Environment` to be initialized (e.g. via `#[WithEnvironment]`). If it is not, the attribute is silently omitted rather than throwing, equivalent to calling `->withoutNormalizedParams()` explicitly.
 
 ## Security and performance

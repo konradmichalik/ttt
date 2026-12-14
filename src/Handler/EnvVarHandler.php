@@ -17,7 +17,6 @@ use Closure;
 use InvalidArgumentException;
 use KonradMichalik\Ttt\Attribute\{TttAttribute, WithEnvVar};
 
-use function array_key_exists;
 use function assert;
 use function getenv;
 use function preg_match;
@@ -50,10 +49,8 @@ final class EnvVarHandler implements AttributeHandler
             throw new InvalidArgumentException(sprintf('Invalid environment variable name "%s".', $name), 1752561605);
         }
         $previous = getenv($name);
-        $previousEnv = array_key_exists($name, $_ENV) ? $_ENV[$name] : null;
-        $envExisted = array_key_exists($name, $_ENV);
-        $previousServer = array_key_exists($name, $_SERVER) ? $_SERVER[$name] : null;
-        $serverExisted = array_key_exists($name, $_SERVER);
+        $restoreEnv = GlobalState::snapshot('_ENV', $name);
+        $restoreServer = GlobalState::snapshot('_SERVER', $name);
 
         if (null === $attribute->value) {
             putenv($name);
@@ -64,24 +61,15 @@ final class EnvVarHandler implements AttributeHandler
             $_SERVER[$name] = $attribute->value;
         }
 
-        return static function () use ($name, $previous, $previousEnv, $envExisted, $previousServer, $serverExisted): void {
+        return static function () use ($name, $previous, $restoreEnv, $restoreServer): void {
             if (false === $previous) {
                 putenv($name);
             } else {
                 putenv(sprintf('%s=%s', $name, $previous));
             }
 
-            if ($envExisted) {
-                $_ENV[$name] = $previousEnv;
-            } else {
-                unset($_ENV[$name]);
-            }
-
-            if ($serverExisted) {
-                $_SERVER[$name] = $previousServer;
-            } else {
-                unset($_SERVER[$name]);
-            }
+            $restoreEnv();
+            $restoreServer();
         };
     }
 }

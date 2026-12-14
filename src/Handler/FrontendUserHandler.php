@@ -19,7 +19,6 @@ use TYPO3\CMS\Core\Context\{Context, UserAspect};
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 
-use function array_key_exists;
 use function assert;
 
 /**
@@ -44,8 +43,7 @@ final class FrontendUserHandler implements AttributeHandler
     {
         assert($attribute instanceof WithFrontendUser);
 
-        $existedGlobal = array_key_exists('FE_USER', $GLOBALS);
-        $previousGlobal = $GLOBALS['FE_USER'] ?? null;
+        $restoreGlobal = GlobalState::snapshot('FE_USER');
 
         $user = new class extends FrontendUserAuthentication {
             public function __construct() {}
@@ -61,13 +59,8 @@ final class FrontendUserHandler implements AttributeHandler
         $context = GeneralUtility::makeInstance(Context::class);
         $restoreAspect = ContextAspectSandbox::apply($context, 'frontend.user', new UserAspect($user, $attribute->groups));
 
-        return static function () use ($existedGlobal, $previousGlobal, $restoreAspect, $dropContextIfCreated): void {
-            if ($existedGlobal) {
-                $GLOBALS['FE_USER'] = $previousGlobal;
-            } else {
-                unset($GLOBALS['FE_USER']);
-            }
-
+        return static function () use ($restoreGlobal, $restoreAspect, $dropContextIfCreated): void {
+            $restoreGlobal();
             $restoreAspect();
             $dropContextIfCreated();
         };

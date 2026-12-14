@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Factory;
 
+use Closure;
 use RuntimeException;
 use TYPO3\CMS\Core\Database\{Connection, ConnectionPool};
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -96,6 +97,26 @@ final class RecordPersister
             sprintf('DELETE FROM %s WHERE %s', $connection->quoteIdentifier($table), $conditions),
             array_values($where),
         );
+    }
+
+    /**
+     * Runs the writes in one transaction of the table's connection: without it
+     * every statement is committed on its own, which dominates the runtime on
+     * a file based database. Inside an open transaction the work joins it.
+     * Writes to a table on another connection are not part of it.
+     *
+     * @template T
+     *
+     * @param Closure(): T $work
+     *
+     * @return T
+     */
+    public static function transactional(string $table, Closure $work): mixed
+    {
+        $connection = self::connection($table);
+
+        // A nested rollback would mark the caller's transaction rollback-only, so the caller's one is used as it is.
+        return $connection->isTransactionActive() ? $work() : $connection->transactional($work);
     }
 
     /**

@@ -54,10 +54,9 @@ use function str_contains;
 abstract class RecordFactory
 {
     protected string $table = '';
-    /** @var array<string, Generator> */
-    private static array $generators = [];
+    private static ?Generator $generator = null;
 
-    private static ?string $generatorsFor = null;
+    private static ?string $generatorFor = null;
 
     private int $count = 1;
 
@@ -161,9 +160,15 @@ abstract class RecordFactory
         $log = new CreationLog();
 
         try {
-            return new RecordCollection($this->persist($log), $log);
+            $records = RecordPersister::transactional($this->table(), fn (): array => $this->persist($log));
+
+            return new RecordCollection($records, $log);
         } catch (Throwable $throwable) {
-            $log->deleteAll();
+            try {
+                $log->deleteAll();
+            } catch (Throwable) {
+                // The original failure is the one worth reporting, for example when an outer transaction is already rollback-only.
+            }
 
             throw $throwable;
         }
@@ -182,7 +187,7 @@ abstract class RecordFactory
      *
      * @return list<Record>
      */
-    private function persist(CreationLog $log, array $overrides = []): array
+    private function persist(CreationLog $log, array $overrides = [], ?string $sortField = null): array
     {
         $records = [];
 
@@ -193,12 +198,18 @@ abstract class RecordFactory
             $parentUids[$field] = $parent->persist($log)[0]->uid ?? throw new LogicException(sprintf('The parent factory for "%s" created no record.', $field), 1753900704);
         }
 
-        foreach ($this->make() as $row) {
+        foreach ($this->make() as $index => $row) {
             $row = [...$row, ...$overrides, ...$parentUids];
+
+            // Translations keep the sort value of their definition, only the original is sorted.
+            $base = $row;
+
+            if (null !== $sortField) {
+                $row[$sortField] = $index + 1;
+            }
 
             $uid = $this->insert($row, $log);
             $translations = [];
-            $base = $row;
 
             foreach ($this->children as [$child, $field]) {
                 $row = [...$row, ...$this->attachChildren($uid, $field, $child, $log)];
@@ -274,8 +285,7 @@ abstract class RecordFactory
                 $overrides[$config['foreign_table_field']] = $this->table();
             }
 
-            $children = $child->persist($log, $overrides);
-            $this->sortChildren($config, $children);
+            $children = $child->persist($log, $overrides, is_string($config['foreign_sortby'] ?? null) ? $config['foreign_sortby'] : null);
 
             return $this->updateField($uid, $field, count($children));
         }
@@ -331,21 +341,6 @@ abstract class RecordFactory
 
     /**
      * @param array<array-key, mixed> $config
-     * @param list<Record>            $children
-     */
-    private function sortChildren(array $config, array $children): void
-    {
-        if (!is_string($config['foreign_sortby'] ?? null)) {
-            return;
-        }
-
-        foreach ($children as $index => $record) {
-            RecordPersister::update($record->table, $record->uid, [$config['foreign_sortby'] => $index + 1]);
-        }
-    }
-
-    /**
-     * @param array<array-key, mixed> $config
      */
     private function assertForeignTable(array $config, self $child, string $field): void
     {
@@ -383,18 +378,14 @@ abstract class RecordFactory
         $testId = null === $test ? '' : $test::class.'::'.$test->name().'#'.$test->dataName();
         // @codeCoverageIgnoreEnd
 
-        // One generator per test and table, shared by all runs: separate runs must not repeat each other's values.
-        if (self::$generatorsFor !== $testId) {
-            self::$generators = [];
-            self::$generatorsFor = $testId;
+        // One generator per test, shared by all factories and runs: separate runs must not repeat each other's values.
+        if (null === self::$generator || self::$generatorFor !== $testId) {
+            // Faker's seed() seeds PHP's global Mersenne Twister, so mt_rand() and shuffle() in the code under test are fixed as well.
+            self::$generator = FakerFactory::create();
+            self::$generator->seed(crc32($testId));
+            self::$generatorFor = $testId;
         }
 
-        if (!isset(self::$generators[$this->table])) {
-            $faker = FakerFactory::create();
-            $faker->seed(crc32($testId.'|'.$this->table));
-            self::$generators[$this->table] = $faker;
-        }
-
-        return self::$generators[$this->table];
+        return self::$generator;
     }
 }

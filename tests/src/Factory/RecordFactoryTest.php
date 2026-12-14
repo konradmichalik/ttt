@@ -105,7 +105,7 @@ final class RecordFactoryTest extends SqliteTestCase
         $first = NewsFactory::new()->count(2)->make();
 
         // Forget the shared generator, like the start of the same test in the next run.
-        (new ReflectionProperty(RecordFactory::class, 'generators'))->setValue(null, []);
+        (new ReflectionProperty(RecordFactory::class, 'generator'))->setValue(null, null);
 
         self::assertSame($first, NewsFactory::new()->count(2)->make());
     }
@@ -307,6 +307,25 @@ final class RecordFactoryTest extends SqliteTestCase
         foreach (['pages', 'tx_news', 'sys_category', 'sys_category_record_mm', 'tx_news_comment'] as $table) {
             self::assertSame(0, $this->countRows($table), $table);
         }
+    }
+
+    #[Test]
+    public function aFailedCreateLeavesAnOpenTransactionUsable(): void
+    {
+        $connection = $this->connection();
+        $connection->beginTransaction();
+
+        try {
+            NewsFactory::new()->has(CommentFactory::new(), 'unknown')->create();
+            self::fail('Expected LogicException was not thrown.');
+        } catch (LogicException) {
+        }
+
+        self::assertTrue($connection->isTransactionActive());
+        NewsFactory::new()->create();
+        $connection->commit();
+
+        self::assertSame(1, $this->countRows('tx_news'));
     }
 
     #[Test]

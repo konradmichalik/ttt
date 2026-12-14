@@ -46,7 +46,7 @@ $news->first()->getUid();
 
 Every column without a value gets one: `input` and `text` get words, `datetime` a date (honouring `dbType`), `check` its default or `0`, `select` and `radio` their first static item, `number` a value inside its `range`. A configured `default` always wins. Relations stay empty unless set explicitly. Content Blocks are covered, they generate regular TCA. `crdate` and `tstamp` named in `ctrl` are filled.
 
-The values come from a Faker seeded with the running test, so the same test produces the same data on every run.
+The values come from one Faker per test, seeded with the running test, so the same test produces the same data on every run. Faker seeds PHP's global Mersenne Twister, so `mt_rand()`, `shuffle()` and `array_rand()` in the code under test return fixed sequences as well.
 
 ### Rows without persisting
 
@@ -79,7 +79,9 @@ The overlay record gets the language and the parent pointer from the `languageFi
 
 ### Cleanup
 
-Records created with [`#[WithRecords]`](with-records.md) are deleted again after the test, including MM rows and translations. Records created by calling `create()` yourself stay in the database, the testing framework resets it anyway. To remove them early, call `$collection->log()->deleteAll()`.
+Records created with [`#[WithRecords]`](with-records.md) are deleted again after the test, including MM rows and translations. The deletes are kept although the testing framework resets the database, because the attribute also runs where nothing does, for example in a plain PHPUnit test against a SQLite file. They run in one transaction. Records created by calling `create()` yourself stay in the database. To remove them early, call `$collection->log()->deleteAll()`.
+
+`create()` writes all records in one transaction of the factory's table connection, a failure rolls everything back. Tables on another connection are not part of it. On a SQLite file this made a 50 record factory with 3 inline children and 2 categories each about ten times faster, because every statement was committed on its own before.
 
 </details>
 

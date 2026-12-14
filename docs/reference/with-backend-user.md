@@ -34,6 +34,15 @@ The optional `$groups` parameter populates `userGroupsUID`, so `isMemberOfGroup(
 public function allowsActionForGroupMembers(): void {}
 ```
 
+### User TSconfig
+
+The optional `$tsConfig` parameter is returned by `getTSConfig()`. Keys carry the trailing dot of parsed TSconfig:
+
+```php
+#[WithBackendUser(tsConfig: ['options.' => ['enableBookmarks' => '1']])]
+public function readsUserTsConfig(): void {}
+```
+
 ### Workspace context
 
 ```php

@@ -140,6 +140,27 @@ final class BackendUserHandlerTest extends TestCase
     }
 
     #[Test]
+    public function returnsConfiguredTsConfig(): void
+    {
+        $tsConfig = ['tx_example.' => ['disable' => '1']];
+        $restore = (new BackendUserHandler())->apply(new WithBackendUser(tsConfig: $tsConfig));
+
+        self::assertSame($tsConfig, $GLOBALS['BE_USER']->getTSConfig());
+
+        $restore();
+    }
+
+    #[Test]
+    public function tsConfigDefaultsToEmpty(): void
+    {
+        $restore = (new BackendUserHandler())->apply(new WithBackendUser());
+
+        self::assertSame([], $GLOBALS['BE_USER']->getTSConfig());
+
+        $restore();
+    }
+
+    #[Test]
     public function restoresPreviousGlobal(): void
     {
         $previous = new stdClass();

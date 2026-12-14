@@ -33,7 +33,7 @@ Every attribute, every kit and the PHPStan rule, one page each. Attributes go on
 | [Assertion kit](reference/assertion-kit.md) | Dot-path based JSON assertions |
 | [Contract kit](reference/contract-kit.md) | Generates violation-case tests from a `validateConfiguration()`-style contract |
 | [Factory kit](reference/factory-kit.md) | TCA-aware record factories and `#[WithRecords]` for functional tests |
-| [Fixture kit](reference/fixture-kit.md) | Disposable test fixtures (images, log files, JSON responses) |
+| [Fixture kit](reference/fixture-kit.md) | Disposable test fixtures (images, log files, JSON responses, temporary directories) |
 | [Object builder](reference/object-builder.md) | Constructs an instance without calling its constructor, injecting properties via reflection |
 
 ## PHPStan rule

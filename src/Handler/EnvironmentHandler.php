@@ -16,25 +16,19 @@ namespace KonradMichalik\Ttt\Handler;
 use Closure;
 use Error;
 use KonradMichalik\Ttt\Attribute\{TttAttribute, WithEnvironment};
+use KonradMichalik\Ttt\Fixture\TempDirectory;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use RuntimeException;
 use TYPO3\CMS\Core\Core\{ApplicationContext, Environment};
 
 use function assert;
-use function bin2hex;
 use function debug_backtrace;
 use function dirname;
 use function is_dir;
 use function is_file;
-use function is_link;
 use function mkdir;
-use function random_bytes;
-use function rmdir;
-use function scandir;
 use function sprintf;
-use function sys_get_temp_dir;
-use function unlink;
 
 /**
  * EnvironmentHandler.
@@ -65,7 +59,7 @@ final class EnvironmentHandler implements AttributeHandler
 
         $snapshot = self::snapshot();
 
-        $createdPath = null;
+        $temporaryDirectory = null;
         $projectPath = $attribute->projectPath;
 
         if ('self' === $projectPath) {
@@ -73,20 +67,12 @@ final class EnvironmentHandler implements AttributeHandler
         }
 
         if (null === $projectPath && $attribute->temporaryProjectPath) {
-            $projectPath = sys_get_temp_dir().'/ttt-'.bin2hex(random_bytes(16));
-            $createdPath = $projectPath;
+            $temporaryDirectory = TempDirectory::create();
+            $projectPath = $temporaryDirectory->path();
         }
 
         if (null === $projectPath) {
             throw new RuntimeException('WithEnvironment needs a "projectPath" when "temporaryProjectPath" is false. The shared system temp directory is never used as project root.', 1752561605);
-        }
-
-        if (null !== $createdPath && (is_dir($createdPath) || is_link($createdPath))) {
-            // Fail closed instead of adopting a path we did not create (symlink/pre-creation race).
-            // Defensive: the freshly generated random path cannot already exist.
-            // @codeCoverageIgnoreStart
-            throw new RuntimeException(sprintf('Temporary project path "%s" unexpectedly exists.', $createdPath), 1752561603);
-            // @codeCoverageIgnoreEnd
         }
 
         try {
@@ -97,9 +83,7 @@ final class EnvironmentHandler implements AttributeHandler
             }
         } catch (RuntimeException $exception) {
             // The restorer is never returned, so a half created temp root would stay behind.
-            if (null !== $createdPath) {
-                self::removeDirectory($createdPath);
-            }
+            $temporaryDirectory?->remove();
 
             throw $exception;
         }
@@ -116,11 +100,9 @@ final class EnvironmentHandler implements AttributeHandler
             'Windows' === \PHP_OS_FAMILY ? 'WINDOWS' : 'UNIX',
         );
 
-        return static function () use ($snapshot, $createdPath): void {
+        return static function () use ($snapshot, $temporaryDirectory): void {
             try {
-                if (null !== $createdPath) {
-                    self::removeDirectory($createdPath);
-                }
+                $temporaryDirectory?->remove();
             } finally {
                 self::restore($snapshot);
             }
@@ -218,36 +200,5 @@ final class EnvironmentHandler implements AttributeHandler
         }
 
         return $directory;
-    }
-
-    private static function removeDirectory(string $path): void
-    {
-        if (is_link($path)) {
-            unlink($path);
-
-            return;
-        }
-
-        if (!is_dir($path)) {
-            return;
-        }
-
-        foreach (scandir($path) ?: [] as $entry) {
-            if ('.' === $entry || '..' === $entry) {
-                continue;
-            }
-
-            $absolute = sprintf('%s/%s', $path, $entry);
-
-            // Never follow symlinks during cleanup - unlink the link itself instead
-            // of recursing into (and deleting) its target outside the sandbox.
-            if (!is_link($absolute) && is_dir($absolute)) {
-                self::removeDirectory($absolute);
-            } else {
-                unlink($absolute);
-            }
-        }
-
-        rmdir($path);
     }
 }

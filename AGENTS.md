@@ -24,7 +24,7 @@ src/
   Http/          Fluent builder for TYPO3 ServerRequest objects
   Assertion/     JsonAssertions trait
   Contract/      ConfigurationValidationContract abstract test case
-  Fixture/       Disposable fixtures (images, logs)
+  Fixture/       Disposable fixtures (images, logs, JSON responses, temp directories)
   Traits/        Imperative sandboxes for mid-test state changes
   Reflection/, Runtime/
   TttExtension.php  PHPUnit extension entry point

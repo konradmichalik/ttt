@@ -19,7 +19,6 @@ use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Context\{Context, UserAspect};
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-use function array_key_exists;
 use function assert;
 
 /**
@@ -44,8 +43,7 @@ final class BackendUserHandler implements AttributeHandler
     {
         assert($attribute instanceof WithBackendUser);
 
-        $existedGlobal = array_key_exists('BE_USER', $GLOBALS);
-        $previousGlobal = $GLOBALS['BE_USER'] ?? null;
+        $restoreGlobal = GlobalState::snapshot('BE_USER');
 
         $user = new class($attribute->tsConfig) extends BackendUserAuthentication {
             /**
@@ -75,13 +73,8 @@ final class BackendUserHandler implements AttributeHandler
         $context = GeneralUtility::makeInstance(Context::class);
         $restoreAspect = ContextAspectSandbox::apply($context, 'backend.user', new UserAspect($user, $attribute->groups));
 
-        return static function () use ($existedGlobal, $previousGlobal, $restoreAspect, $dropContextIfCreated): void {
-            if ($existedGlobal) {
-                $GLOBALS['BE_USER'] = $previousGlobal;
-            } else {
-                unset($GLOBALS['BE_USER']);
-            }
-
+        return static function () use ($restoreGlobal, $restoreAspect, $dropContextIfCreated): void {
+            $restoreGlobal();
             $restoreAspect();
             $dropContextIfCreated();
         };

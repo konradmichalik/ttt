@@ -16,7 +16,6 @@ namespace KonradMichalik\Ttt\Handler;
 use Closure;
 use KonradMichalik\Ttt\Attribute\{TttAttribute, WithGlobal};
 
-use function array_key_exists;
 use function assert;
 
 /**
@@ -39,18 +38,10 @@ final class GlobalHandler implements AttributeHandler
     {
         assert($attribute instanceof WithGlobal);
 
-        $key = $attribute->key;
-        $existed = array_key_exists($key, $GLOBALS);
-        $previous = $GLOBALS[$key] ?? null;
+        $restore = GlobalState::snapshot($attribute->key);
 
-        $GLOBALS[$key] = $attribute->value;
+        $GLOBALS[$attribute->key] = $attribute->value;
 
-        return static function () use ($key, $existed, $previous): void {
-            if ($existed) {
-                $GLOBALS[$key] = $previous;
-            } else {
-                unset($GLOBALS[$key]);
-            }
-        };
+        return $restore;
     }
 }

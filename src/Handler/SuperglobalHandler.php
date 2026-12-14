@@ -17,7 +17,6 @@ use Closure;
 use InvalidArgumentException;
 use KonradMichalik\Ttt\Attribute\{TttAttribute, WithSuperglobal};
 
-use function array_key_exists;
 use function assert;
 use function in_array;
 use function sprintf;
@@ -54,8 +53,7 @@ final class SuperglobalHandler implements AttributeHandler
         }
 
         $key = $attribute->key;
-        $existed = array_key_exists($key, $GLOBALS[$superglobal]);
-        $previous = $GLOBALS[$superglobal][$key] ?? null;
+        $restore = GlobalState::snapshot($superglobal, $key);
 
         if (null === $attribute->value) {
             unset($GLOBALS[$superglobal][$key]);
@@ -63,12 +61,6 @@ final class SuperglobalHandler implements AttributeHandler
             $GLOBALS[$superglobal][$key] = $attribute->value;
         }
 
-        return static function () use ($superglobal, $key, $existed, $previous): void {
-            if ($existed) {
-                $GLOBALS[$superglobal][$key] = $previous;
-            } else {
-                unset($GLOBALS[$superglobal][$key]);
-            }
-        };
+        return $restore;
     }
 }

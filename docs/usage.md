@@ -82,7 +82,7 @@ Register the extension once in the extension's PHPUnit configuration (e.g. `Test
 </extensions>
 ```
 
-**Important:** The registration belongs only in the **unit test** configuration. Functional tests keep running unchanged via `typo3/testing-framework`; Terrarium replaces nothing there and disturbs nothing there (the subscribers only react to tests carrying Terrarium attributes).
+**Important:** A functional suite that uses Terrarium attributes (for example `#[WithRecords]` or `#[WithTypo3ConfVars]`) needs `TttExtension` registered in its own PHPUnit configuration, otherwise the attributes are silently ignored. Functional tests keep running via `typo3/testing-framework`; Terrarium replaces nothing there and disturbs nothing there (the subscribers only react to tests carrying Terrarium attributes).
 
 ## Migrate hand-written state
 

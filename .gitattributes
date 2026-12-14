@@ -2,8 +2,7 @@
 /.github                  export-ignore
 /bin                      export-ignore
 /docker                   export-ignore
-/docs/build               export-ignore
-/docs/hooks.py            export-ignore
+/docs                     export-ignore
 /tests                    export-ignore
 /.dockerignore            export-ignore
 /.editorconfig            export-ignore
@@ -14,7 +13,6 @@
 /composer.lock            export-ignore
 /composer-require-checker.json export-ignore
 /Dockerfile               export-ignore
-/mkdocs.yml               export-ignore
 /phpstan.neon             export-ignore
 /phpunit.xml              export-ignore
 /phpunit.coverage.xml     export-ignore

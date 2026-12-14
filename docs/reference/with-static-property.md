@@ -1,8 +1,10 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithStaticProperty]`
+
 # [`#[WithStaticProperty]`](../../src/Attribute/WithStaticProperty.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Generic escape hatch for sandboxing an arbitrary static property via reflection, equivalent to pytest's `monkeypatch.setattr` for the long tail of static state that doesn't have a dedicated attribute yet. Prefer a dedicated attribute where one exists; reach for this only when none does.
+
+Scope: Class and Method level; Repeatable.
 
 Works for private/protected statics via `ReflectionProperty`. Two cases fail loudly instead of silently misbehaving:
 

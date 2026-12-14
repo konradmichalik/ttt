@@ -222,6 +222,12 @@ final class EnvironmentHandler implements AttributeHandler
 
     private static function removeDirectory(string $path): void
     {
+        if (is_link($path)) {
+            unlink($path);
+
+            return;
+        }
+
         if (!is_dir($path)) {
             return;
         }

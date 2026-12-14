@@ -1,8 +1,10 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithTypo3ConfVars]`
+
 # [`#[WithTypo3ConfVars]`](../../src/Attribute/WithTypo3ConfVars.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Deep-merges the given configuration into `$GLOBALS['TYPO3_CONF_VARS']` before the test body runs (after `setUp()`) and guarantees a full restore afterwards, regardless of the test outcome. Class-level attributes are applied before method-level attributes; later attributes win on conflicting keys.
+
+Scope: Class and Method level; Repeatable.
 
 ## Example
 
@@ -93,11 +95,6 @@ use KonradMichalik\Ttt\Traits\ConfVarsSandbox;
 final class HandlerTest extends TestCase
 {
     use ConfVarsSandbox;
-
-    protected function tearDown(): void
-    {
-        $this->restoreTypo3ConfVars();
-    }
 
     #[Test]
     public function reactsToChangedConfiguration(): void

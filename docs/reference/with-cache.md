@@ -1,8 +1,10 @@
+[Docs](../README.md) › [Reference](../reference.md) › `#[WithCache]`
+
 # [`#[WithCache]`](../../src/Attribute/WithCache.php)
 
-_Scope: Class & Method level · Repeatable_
-
 Registers a cache configuration via `CacheManager::setCacheConfigurations()` for the duration of one test and restores the previous configuration for that identifier afterwards. Defaults to the `"runtime"` cache (`VariableFrontend` backed by `TransientMemoryBackend`), the one `GeneralUtility::xml2array()` (FlexForm parsing) needs and a plain unit test never has registered, since it doesn't bootstrap TYPO3's full cache configuration the way a functional test does.
+
+Scope: Class and Method level; Repeatable.
 
 Requires `typo3/cms-core`.
 

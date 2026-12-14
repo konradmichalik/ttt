@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Factory kit
+
 # [Factory kit](../../src/Factory/RecordFactory.php)
 
 Record factories for functional tests. They replace CSV fixtures and hand-written `insert()` calls: defaults for every column come from the TCA, so a test only spells out what it cares about, and relations and translations are wired from the TCA instead of magic UIDs.
@@ -77,7 +79,7 @@ The overlay record gets the language and the parent pointer from the `languageFi
 
 ### Cleanup
 
-Records created with [`#[WithRecords]`](../attributes/with-records.md) are deleted again after the test, including MM rows and translations. Records created by calling `create()` yourself stay in the database, the testing framework resets it anyway. To remove them early, call `$collection->log()->deleteAll()`.
+Records created with [`#[WithRecords]`](with-records.md) are deleted again after the test, including MM rows and translations. Records created by calling `create()` yourself stay in the database, the testing framework resets it anyway. To remove them early, call `$collection->log()->deleteAll()`.
 
 </details>
 

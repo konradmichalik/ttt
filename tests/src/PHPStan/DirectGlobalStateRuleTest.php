@@ -83,6 +83,6 @@ final class DirectGlobalStateRuleTest extends RuleTestCase
 
     private static function tip(string $attribute): string
     {
-        return sprintf('Use #[%s] instead, it restores the state after the test. See docs/phpstan-rule.md of konradmichalik/ttt.', $attribute);
+        return sprintf('Use #[%s] instead, it restores the state after the test. See https://github.com/konradmichalik/ttt/blob/main/docs/reference/phpstan-rule.md.', $attribute);
     }
 }

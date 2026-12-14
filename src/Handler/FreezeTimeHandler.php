@@ -16,11 +16,10 @@ namespace KonradMichalik\Ttt\Handler;
 use Closure;
 use DateTimeImmutable;
 use KonradMichalik\Ttt\Attribute\{FreezeTime, TttAttribute};
-use ReflectionProperty;
-use TYPO3\CMS\Core\Context\{AspectInterface, Context, DateTimeAspect};
+use TYPO3\CMS\Core\Context\{Context, DateTimeAspect};
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-use function array_key_exists;
+use function array_map;
 use function assert;
 
 /**
@@ -54,51 +53,28 @@ final class FreezeTimeHandler implements AttributeHandler
     {
         assert($attribute instanceof FreezeTime);
 
-        $globalsSnapshot = [];
-
-        foreach (self::TIME_GLOBALS as $name) {
-            $globalsSnapshot[$name] = array_key_exists($name, $GLOBALS) ? $GLOBALS[$name] : null;
-        }
+        $restoreGlobals = array_map(GlobalState::snapshot(...), self::TIME_GLOBALS);
 
         $dropContextIfCreated = SingletonCleanup::track(Context::class);
-        $existedContext = array_key_exists(Context::class, GeneralUtility::getSingletonInstances());
         $context = GeneralUtility::makeInstance(Context::class);
-
-        $aspectsProperty = new ReflectionProperty(Context::class, 'aspects');
-        /** @var array<string, AspectInterface> $aspectsSnapshot */
-        $aspectsSnapshot = $aspectsProperty->getValue($context);
-        $previousDateAspect = $aspectsSnapshot['date'] ?? null;
 
         $frozen = new DateTimeImmutable($attribute->dateTime);
         $timestamp = $frozen->getTimestamp();
 
-        $context->setAspect('date', new DateTimeAspect($frozen));
+        $restoreAspect = ContextAspectSandbox::apply($context, 'date', new DateTimeAspect($frozen));
 
         $GLOBALS['EXEC_TIME'] = $timestamp;
         $GLOBALS['SIM_EXEC_TIME'] = $timestamp;
         $GLOBALS['ACCESS_TIME'] = $timestamp - ($timestamp % 60);
         $GLOBALS['SIM_ACCESS_TIME'] = $timestamp - ($timestamp % 60);
 
-        return static function () use ($globalsSnapshot, $context, $existedContext, $previousDateAspect, $dropContextIfCreated): void {
-            foreach ($globalsSnapshot as $name => $value) {
-                if (null === $value) {
-                    unset($GLOBALS[$name]);
-                } else {
-                    $GLOBALS[$name] = $value;
-                }
+        return static function () use ($restoreGlobals, $restoreAspect, $dropContextIfCreated): void {
+            foreach ($restoreGlobals as $restoreGlobal) {
+                $restoreGlobal();
             }
 
-            if (!$existedContext) {
-                $dropContextIfCreated();
-
-                return;
-            }
-
-            if (null !== $previousDateAspect) {
-                $context->setAspect('date', $previousDateAspect);
-            } else {
-                $context->unsetAspect('date');
-            }
+            $restoreAspect();
+            $dropContextIfCreated();
         };
     }
 }

@@ -79,6 +79,18 @@ final class FreezeTimeHandlerTest extends TestCase
     }
 
     #[Test]
+    public function restoresATimeGlobalThatWasExplicitlyNullInsteadOfRemovingIt(): void
+    {
+        $GLOBALS['EXEC_TIME'] = null;
+
+        $restore = (new FreezeTimeHandler())->apply(new FreezeTime('2026-07-14T12:00:30Z'));
+        $restore();
+
+        self::assertArrayHasKey('EXEC_TIME', $GLOBALS);
+        self::assertNull($GLOBALS['EXEC_TIME']);
+    }
+
+    #[Test]
     public function contextIsFullyAbsentAfterwardsIfItWasAbsentBefore(): void
     {
         self::assertArrayNotHasKey(Context::class, GeneralUtility::getSingletonInstances());

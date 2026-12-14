@@ -16,7 +16,6 @@ namespace KonradMichalik\Ttt\Handler;
 use Closure;
 use KonradMichalik\Ttt\Attribute\{InApplicationContext, TttAttribute};
 use RuntimeException;
-use TYPO3\CMS\Core\Core\{Environment};
 
 use function assert;
 

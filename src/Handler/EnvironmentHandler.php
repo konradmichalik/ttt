@@ -17,7 +17,6 @@ use Closure;
 use KonradMichalik\Ttt\Attribute\{TttAttribute, WithEnvironment};
 use KonradMichalik\Ttt\Fixture\TempDirectory;
 use KonradMichalik\Ttt\Runtime\RunningTestCase;
-use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use RuntimeException;
 use TYPO3\CMS\Core\Core\{ApplicationContext, Environment};

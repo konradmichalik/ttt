@@ -68,34 +68,34 @@ final class GlobalStateTest extends TestCase
     }
 
     #[Test]
-    public function restoresANestedValueAndKeepsItsSiblings(): void
+    public function restoresAKeyOfAnArrayEntryAndKeepsItsSiblings(): void
     {
-        $GLOBALS['TTT_GLOBAL_STATE'] = ['a' => ['b' => 'before'], 'sibling' => 1];
-        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'a', 'b');
+        $GLOBALS['TTT_GLOBAL_STATE'] = ['key' => 'before', 'sibling' => 1];
+        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'key');
 
-        $GLOBALS['TTT_GLOBAL_STATE']['a']['b'] = 'during';
+        $GLOBALS['TTT_GLOBAL_STATE']['key'] = 'during';
         $GLOBALS['TTT_GLOBAL_STATE']['sibling'] = 2;
         $restore();
 
-        self::assertSame(['a' => ['b' => 'before'], 'sibling' => 2], $GLOBALS['TTT_GLOBAL_STATE']);
+        self::assertSame(['key' => 'before', 'sibling' => 2], $GLOBALS['TTT_GLOBAL_STATE']);
     }
 
     #[Test]
-    public function removesANestedValueThatDidNotExistAndKeepsItsParent(): void
+    public function removesAKeyThatDidNotExistAndKeepsTheArrayEntry(): void
     {
-        $GLOBALS['TTT_GLOBAL_STATE'] = ['a' => ['keep' => true]];
-        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'a', 'b');
+        $GLOBALS['TTT_GLOBAL_STATE'] = ['keep' => true];
+        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'key');
 
-        $GLOBALS['TTT_GLOBAL_STATE']['a']['b'] = 'during';
+        $GLOBALS['TTT_GLOBAL_STATE']['key'] = 'during';
         $restore();
 
-        self::assertSame(['a' => ['keep' => true]], $GLOBALS['TTT_GLOBAL_STATE']);
+        self::assertSame(['keep' => true], $GLOBALS['TTT_GLOBAL_STATE']);
     }
 
     #[Test]
-    public function doesNotCreateTheParentWhenTheValueDidNotExistAndTheParentIsGone(): void
+    public function doesNotCreateTheArrayEntryWhenTheKeyDidNotExistAndTheEntryIsGone(): void
     {
-        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'a', 'b');
+        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'key');
 
         $restore();
 
@@ -103,14 +103,14 @@ final class GlobalStateTest extends TestCase
     }
 
     #[Test]
-    public function recreatesTheParentWhenTheValueExistedBefore(): void
+    public function recreatesTheArrayEntryWhenTheKeyExistedBefore(): void
     {
-        $GLOBALS['TTT_GLOBAL_STATE'] = ['a' => ['b' => 'before']];
-        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'a', 'b');
+        $GLOBALS['TTT_GLOBAL_STATE'] = ['key' => 'before'];
+        $restore = GlobalState::snapshot('TTT_GLOBAL_STATE', 'key');
 
         unset($GLOBALS['TTT_GLOBAL_STATE']);
         $restore();
 
-        self::assertSame(['a' => ['b' => 'before']], $GLOBALS['TTT_GLOBAL_STATE']);
+        self::assertSame(['key' => 'before'], $GLOBALS['TTT_GLOBAL_STATE']);
     }
 }

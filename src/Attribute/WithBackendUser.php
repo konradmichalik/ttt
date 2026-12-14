@@ -27,6 +27,10 @@ use Attribute;
  * isMemberOfGroup() works for tests that check backend-user-group
  * membership.
  *
+ * The optional $tsConfig parameter is returned by getTSConfig(), as the
+ * parsed user TSconfig array (keys carry the trailing dot, e.g.
+ * ['options.' => ['enableBookmarks' => '1']]).
+ *
  * Requires typo3/cms-core.
  *
  * @author Konrad Michalik <hej@konradmichalik.dev>
@@ -36,7 +40,8 @@ use Attribute;
 final readonly class WithBackendUser implements TttAttribute
 {
     /**
-     * @param list<int> $groups
+     * @param list<int>            $groups
+     * @param array<string, mixed> $tsConfig
      */
     public function __construct(
         public bool $admin = false,
@@ -44,5 +49,6 @@ final readonly class WithBackendUser implements TttAttribute
         public string $username = 'ttt',
         public array $groups = [],
         public int $workspace = 0,
+        public array $tsConfig = [],
     ) {}
 }

@@ -47,8 +47,19 @@ final class BackendUserHandler implements AttributeHandler
         $existedGlobal = array_key_exists('BE_USER', $GLOBALS);
         $previousGlobal = $GLOBALS['BE_USER'] ?? null;
 
-        $user = new class extends BackendUserAuthentication {
-            public function __construct() {}
+        $user = new class($attribute->tsConfig) extends BackendUserAuthentication {
+            /**
+             * @param array<string, mixed> $tsConfig
+             */
+            public function __construct(private readonly array $tsConfig) {}
+
+            /**
+             * @return array<string, mixed>
+             */
+            public function getTSConfig(): array
+            {
+                return $this->tsConfig;
+            }
         };
         $user->user = [
             'uid' => $attribute->uid,

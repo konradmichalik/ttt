@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Tests\Assertion;
 
+use JsonException;
 use KonradMichalik\Ttt\Assertion\JsonAssertions;
 use PHPUnit\Framework\{AssertionFailedError, TestCase};
 use PHPUnit\Framework\Attributes\{CoversTrait, Test};
@@ -130,5 +131,21 @@ final class JsonAssertionsTest extends TestCase
         } catch (AssertionFailedError $error) {
             self::assertStringContainsString('JSON path "result.items" unexpectedly exists', $error->getMessage());
         }
+    }
+
+    #[Test]
+    public function pluralHasPathsDecodesUpFrontAndRejectsInvalidJson(): void
+    {
+        $this->expectException(JsonException::class);
+
+        self::assertJsonHasPaths('{', []);
+    }
+
+    #[Test]
+    public function pluralMissingPathsDecodesUpFrontAndRejectsInvalidJson(): void
+    {
+        $this->expectException(JsonException::class);
+
+        self::assertJsonMissingPaths('{', []);
     }
 }

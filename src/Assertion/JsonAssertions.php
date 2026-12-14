@@ -39,7 +39,7 @@ trait JsonAssertions
      */
     public static function assertJsonPath(string|array $json, string $path, mixed $expected): void
     {
-        ['found' => $found, 'value' => $value, 'missingSegment' => $missingSegment] = self::traverseJsonPath($json, $path);
+        ['found' => $found, 'value' => $value, 'missingSegment' => $missingSegment] = self::traverseJsonPath(self::decodeJson($json), $path);
 
         if (!$found) {
             Assert::fail(sprintf('JSON path "%s" does not exist (missing segment "%s").', $path, $missingSegment));
@@ -53,7 +53,7 @@ trait JsonAssertions
      */
     public static function assertJsonPathEqualsWithDelta(string|array $json, string $path, float $expected, float $delta): void
     {
-        ['found' => $found, 'value' => $value, 'missingSegment' => $missingSegment] = self::traverseJsonPath($json, $path);
+        ['found' => $found, 'value' => $value, 'missingSegment' => $missingSegment] = self::traverseJsonPath(self::decodeJson($json), $path);
 
         if (!$found) {
             Assert::fail(sprintf('JSON path "%s" does not exist (missing segment "%s").', $path, $missingSegment));
@@ -68,9 +68,7 @@ trait JsonAssertions
      */
     public static function assertJsonHasPath(string|array $json, string $path): void
     {
-        ['found' => $found, 'missingSegment' => $missingSegment] = self::traverseJsonPath($json, $path);
-
-        Assert::assertTrue($found, sprintf('JSON path "%s" does not exist (missing segment "%s").', $path, $missingSegment));
+        self::assertHasPath(self::decodeJson($json), $path);
     }
 
     /**
@@ -79,8 +77,10 @@ trait JsonAssertions
      */
     public static function assertJsonHasPaths(string|array $json, array $paths): void
     {
+        $data = self::decodeJson($json);
+
         foreach ($paths as $path) {
-            self::assertJsonHasPath($json, $path);
+            self::assertHasPath($data, $path);
         }
     }
 
@@ -89,9 +89,7 @@ trait JsonAssertions
      */
     public static function assertJsonMissingPath(string|array $json, string $path): void
     {
-        ['found' => $found] = self::traverseJsonPath($json, $path);
-
-        Assert::assertFalse($found, sprintf('JSON path "%s" unexpectedly exists.', $path));
+        self::assertMissingPath(self::decodeJson($json), $path);
     }
 
     /**
@@ -100,22 +98,40 @@ trait JsonAssertions
      */
     public static function assertJsonMissingPaths(string|array $json, array $paths): void
     {
+        $data = self::decodeJson($json);
+
         foreach ($paths as $path) {
-            self::assertJsonMissingPath($json, $path);
+            self::assertMissingPath($data, $path);
         }
     }
 
     /**
      * @param string|array<array-key, mixed> $json
-     *
+     */
+    private static function decodeJson(string|array $json): mixed
+    {
+        return is_string($json) ? json_decode($json, true, 512, \JSON_THROW_ON_ERROR) : $json;
+    }
+
+    private static function assertHasPath(mixed $data, string $path): void
+    {
+        ['found' => $found, 'missingSegment' => $missingSegment] = self::traverseJsonPath($data, $path);
+
+        Assert::assertTrue($found, sprintf('JSON path "%s" does not exist (missing segment "%s").', $path, $missingSegment));
+    }
+
+    private static function assertMissingPath(mixed $data, string $path): void
+    {
+        ['found' => $found] = self::traverseJsonPath($data, $path);
+
+        Assert::assertFalse($found, sprintf('JSON path "%s" unexpectedly exists.', $path));
+    }
+
+    /**
      * @return array{found: bool, value: mixed, missingSegment: string|null}
      */
-    private static function traverseJsonPath(string|array $json, string $path): array
+    private static function traverseJsonPath(mixed $data, string $path): array
     {
-        $data = is_string($json)
-            ? json_decode($json, true, 512, \JSON_THROW_ON_ERROR)
-            : $json;
-
         foreach (explode('.', $path) as $segment) {
             if (!is_array($data) || !array_key_exists($segment, $data)) {
                 return ['found' => false, 'value' => null, 'missingSegment' => $segment];

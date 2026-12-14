@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Ttt\Tests\Integration;
 
-use KonradMichalik\Ttt\Attribute\{Typo3ConfVarsSentinel, WithEnvVar, WithEnvironment, WithGlobal, WithTypo3ConfVars};
+use KonradMichalik\Ttt\Attribute\{Typo3ConfVarsSentinel, WithEnvVar, WithEnvironment, WithExtensionConfiguration, WithGlobal, WithTypo3ConfVars};
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\Core\Environment;
@@ -62,6 +62,14 @@ final class WithTypo3ConfVarsAttributeTest extends TestCase
     public function methodLevelSentinelClearsClassLevelKey(): void
     {
         self::assertArrayNotHasKey('classLevel', $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['terrarium']);
+    }
+
+    #[Test]
+    #[WithExtensionConfiguration('terrarium', ['flag' => '1'])]
+    public function extensionConfigurationAttributeIsApplied(): void
+    {
+        self::assertSame('1', $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['terrarium']['flag']);
+        self::assertTrue($GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['terrarium']['classLevel']);
     }
 
     #[Test]

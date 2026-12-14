@@ -38,6 +38,7 @@ final class DirectGlobalStateRuleTest extends RuleTestCase
     {
         $this->analyse([self::FIXTURE], [
             [self::message('$GLOBALS[\'TYPO3_CONF_VARS\'] assignment'), self::lineOf('$GLOBALS[\'TYPO3_CONF_VARS\'][\'SYS\'][\'sitename\']'), self::tip('WithTypo3ConfVars')],
+            [self::message('$GLOBALS[\'TYPO3_CONF_VARS\'][\'EXTENSIONS\'] assignment'), self::lineOf('$GLOBALS[\'TYPO3_CONF_VARS\'][\'EXTENSIONS\']'), self::tip('WithExtensionConfiguration')],
             [self::message('$GLOBALS[\'BE_USER\'] assignment'), self::lineOf('$GLOBALS[\'BE_USER\']'), self::tip('WithBackendUser')],
             [self::message('$GLOBALS[\'TCA\'] assignment'), self::lineOf('$GLOBALS[\'TCA\']'), self::tip('WithTca')],
             [self::message('$GLOBALS[\'LANG\'] assignment'), self::lineOf('$GLOBALS[\'LANG\']'), self::tip('WithGlobal')],

@@ -14,13 +14,12 @@ declare(strict_types=1);
 namespace KonradMichalik\Ttt\Tests\Fixture;
 
 use InvalidArgumentException;
-use KonradMichalik\Ttt\Fixture\ImageFixtures;
+use KonradMichalik\Ttt\Fixture\{ImageFixtures, TempDirectory};
 use PHPUnit\Framework\Attributes\{CoversClass, RequiresPhpExtension, Test};
 use PHPUnit\Framework\TestCase;
 
 use function array_slice;
 use function getimagesize;
-use function unlink;
 
 /**
  * ImageFixturesTest.
@@ -39,8 +38,18 @@ final class ImageFixturesTest extends TestCase
 
         self::assertFileExists($path);
         self::assertSame([32, 16], array_slice((array) getimagesize($path), 0, 2));
+    }
 
-        unlink($path);
+    #[Test]
+    public function removesTheDefaultFileWithTheTemporaryDirectories(): void
+    {
+        $path = ImageFixtures::createPng();
+
+        self::assertFileExists($path);
+
+        TempDirectory::removeAll();
+
+        self::assertFileDoesNotExist($path);
     }
 
     #[Test]

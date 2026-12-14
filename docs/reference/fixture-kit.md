@@ -7,7 +7,7 @@ Disposable test fixtures: [`ImageFixtures`](../../src/Fixture/ImageFixtures.php)
 ## Example
 
 ```php
-$png = ImageFixtures::createPng(64, 64);          // disposable GD test image
+$png = ImageFixtures::createPng(64, 64);          // disposable GD test image, removed after the test
 LogFixtures::write($path, ['line one', 'line two']);
 $response = JsonResponseFixture::create(['numFound' => 3]);   // PSR-7 response, status 200
 
@@ -20,6 +20,8 @@ $dir->path();                                                 // absolute path
 <summary>More examples</summary>
 
 ### Custom color and destination path
+
+Without `path` the PNG is written as `image.png` into its own [`TempDirectory`](#temporary-directory) and removed after the test, which requires `TttExtension` to be registered (otherwise call `TempDirectory::removeAll()`). The same lifetime rules as for `TempDirectory` apply, see below: create the image inside the test or `setUp()`, not in `setUpBeforeClass()`, and call `TempDirectory::removeAll()` yourself in tests running in a separate process. A file at an explicit path is left to you.
 
 ```php
 $png = ImageFixtures::createPng(width: 32, height: 32, rgb: [255, 0, 0], path: '/tmp/fixture.png');

@@ -28,7 +28,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(WithGlobal::class)]
 final class GlobalHandlerTest extends TestCase
 {
-    private const KEY = 'TTT_GLOBAL_HANDLER_TEST';
+    private const string KEY = 'TTT_GLOBAL_HANDLER_TEST';
 
     protected function tearDown(): void
     {

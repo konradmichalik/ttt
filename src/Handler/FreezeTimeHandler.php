@@ -42,7 +42,7 @@ use function assert;
  */
 final class FreezeTimeHandler implements AttributeHandler
 {
-    private const TIME_GLOBALS = ['EXEC_TIME', 'SIM_EXEC_TIME', 'ACCESS_TIME', 'SIM_ACCESS_TIME'];
+    private const array TIME_GLOBALS = ['EXEC_TIME', 'SIM_EXEC_TIME', 'ACCESS_TIME', 'SIM_ACCESS_TIME'];
 
     public function supports(TttAttribute $attribute): bool
     {

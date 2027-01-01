@@ -50,7 +50,7 @@ final readonly class ApplySandboxSubscriber implements PreparedSubscriber
 {
     // String literal, not ::class: #[RunClassInSeparateProcess] was removed
     // in PHPUnit 13, so the class may not exist to reference.
-    private const RUN_CLASS_IN_SEPARATE_PROCESS = 'PHPUnit\Metadata\RunClassInSeparateProcess';
+    private const string RUN_CLASS_IN_SEPARATE_PROCESS = 'PHPUnit\Metadata\RunClassInSeparateProcess';
 
     public function __construct(
         private SandboxRegistry $registry,

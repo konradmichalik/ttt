@@ -29,7 +29,7 @@ final class JsonAssertionsTest extends TestCase
 {
     use JsonAssertions;
 
-    private const JSON = '{"result":{"items":[{"uid":42,"title":"Terrarium"}]}}';
+    private const string JSON = '{"result":{"items":[{"uid":42,"title":"Terrarium"}]}}';
 
     #[Test]
     public function assertsValueAtDotPathOnJsonString(): void

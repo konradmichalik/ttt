@@ -35,7 +35,7 @@ final class SuperglobalHandler implements AttributeHandler
     /**
      * @var list<string>
      */
-    private const SUPPORTED_SUPERGLOBALS = ['_SERVER', '_GET', '_POST', '_ENV'];
+    private const array SUPPORTED_SUPERGLOBALS = ['_SERVER', '_GET', '_POST', '_ENV'];
 
     public function supports(TttAttribute $attribute): bool
     {

@@ -37,7 +37,7 @@ final class FunctionalTestCaseGuard
 {
     // String literal, not ::class: typo3/testing-framework is never a
     // dependency of this package, so the class may not exist to reference.
-    private const FUNCTIONAL_TEST_CASE = 'TYPO3\TestingFramework\Core\Functional\FunctionalTestCase';
+    private const string FUNCTIONAL_TEST_CASE = 'TYPO3\TestingFramework\Core\Functional\FunctionalTestCase';
 
     // @codeCoverageIgnoreStart
     private function __construct() {}

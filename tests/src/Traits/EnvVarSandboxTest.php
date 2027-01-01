@@ -28,7 +28,7 @@ final class EnvVarSandboxTest extends TestCase
 {
     use EnvVarSandbox;
 
-    private const NAME = 'TTT_ENV_VAR_SANDBOX_TEST';
+    private const string NAME = 'TTT_ENV_VAR_SANDBOX_TEST';
 
     protected function tearDown(): void
     {

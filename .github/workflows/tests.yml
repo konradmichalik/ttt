@@ -11,7 +11,7 @@ jobs:
   tests:
     uses: konradmichalik/reusable-github-actions/.github/workflows/tests-php.yml@394d63f6cb2a12efb5c52be1b8991164573108f9 # 1.4.0
     with:
-      php-versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
+      php-versions: '["8.3", "8.4", "8.5", "8.6"]'
       dependencies: '["highest", "lowest"]'
 
   tests-typo3-12-4:
@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         # TYPO3 12.4 supports PHP up to 8.4
-        php-version: ['8.2', '8.3', '8.4']
+        php-version: ['8.3', '8.4']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

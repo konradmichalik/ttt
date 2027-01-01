@@ -29,7 +29,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(WithSuperglobal::class)]
 final class SuperglobalHandlerTest extends TestCase
 {
-    private const KEY = 'TTT_SUPERGLOBAL_HANDLER_TEST';
+    private const string KEY = 'TTT_SUPERGLOBAL_HANDLER_TEST';
 
     protected function tearDown(): void
     {

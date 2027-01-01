@@ -33,7 +33,7 @@ final class SandboxTraitsAfterHookTest extends TestCase
     use ConfVarsSandbox;
     use EnvVarSandbox;
 
-    private const NAME = 'TTT_AFTER_HOOK_TEST';
+    private const string NAME = 'TTT_AFTER_HOOK_TEST';
 
     #[Test]
     public function changesState(): void

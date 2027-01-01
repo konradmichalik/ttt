@@ -41,7 +41,7 @@ final class TestEventFactory
             HRTime::fromSecondsAndNanoseconds(0, 0),
             $memory,
             $memory,
-            new GarbageCollectorStatus(0, 0, 0, 0, null, null, null, null, null, null, null, null),
+            new GarbageCollectorStatus(0, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, false, false, false, 0),
         );
 
         return new Info($snapshot, $duration, $memory, $duration, $memory);

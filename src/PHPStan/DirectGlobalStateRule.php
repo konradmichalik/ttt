@@ -45,11 +45,11 @@ use function str_starts_with;
  */
 final class DirectGlobalStateRule implements Rule
 {
-    public const IDENTIFIER = 'ttt.directGlobalState';
+    public const string IDENTIFIER = 'ttt.directGlobalState';
 
-    private const OWN_TEST_NAMESPACE = 'KonradMichalik\\Ttt\\Tests\\';
+    private const string OWN_TEST_NAMESPACE = 'KonradMichalik\\Ttt\\Tests\\';
 
-    private const GLOBALS_ATTRIBUTES = [
+    private const array GLOBALS_ATTRIBUTES = [
         'TYPO3_CONF_VARS' => 'WithTypo3ConfVars',
         'BE_USER' => 'WithBackendUser',
         'TCA' => 'WithTca',

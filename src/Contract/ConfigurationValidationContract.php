@@ -65,9 +65,9 @@ use function substr;
  */
 abstract class ConfigurationValidationContract extends TestCase
 {
-    private const TYPES = ['string', 'int', 'float', 'bool', 'array', 'enum'];
+    private const array TYPES = ['string', 'int', 'float', 'bool', 'array', 'enum'];
 
-    private const UNRECOGNIZED_ENUM_VALUE = '__ttt_unrecognized_enum_value__';
+    private const string UNRECOGNIZED_ENUM_VALUE = '__ttt_unrecognized_enum_value__';
 
     #[Test]
     final public function validConfigurationIsAccepted(): void

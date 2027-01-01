@@ -28,7 +28,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(EnvVarHandler::class)]
 final class EnvVarHandlerTest extends TestCase
 {
-    private const VAR = 'TTT_TEST_VAR';
+    private const string VAR = 'TTT_TEST_VAR';
 
     private EnvVarHandler $subject;
 

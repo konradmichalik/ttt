@@ -31,7 +31,7 @@ use function sprintf;
 #[CoversClass(DirectGlobalStateRule::class)]
 final class DirectGlobalStateRuleTest extends RuleTestCase
 {
-    private const FIXTURE = __DIR__.'/../../fixtures/phpstan/direct-global-state.php';
+    private const string FIXTURE = __DIR__.'/../../fixtures/phpstan/direct-global-state.php';
 
     #[Test]
     public function pointsEachDirectChangeToTheMatchingAttribute(): void
